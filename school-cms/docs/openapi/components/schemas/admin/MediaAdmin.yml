@@ -1,0 +1,79 @@
+type: object
+description: Media file for admin consumption (full metadata)
+required:
+  - id
+  - url
+  - type
+  - collection
+properties:
+  id:
+    type: integer
+    example: 1
+  original_name:
+    type: string
+    description: Original filename
+    example: "robotics-poster.jpg"
+  file_name:
+    type: string
+    description: Stored filename
+    example: "robotics-poster-v2025-1.jpg"
+  url:
+    type: string
+    format: uri
+    description: Media file URL
+    example: "https://example.com/storage/media/robotics-poster-v2025-1.jpg"
+  thumbnail_url:
+    type: string
+    format: uri
+    description: Thumbnail URL
+    example: "https://example.com/media/1?size=thumbnail"
+  medium_url:
+    type: string
+    format: uri
+    description: Medium size URL
+    example: "https://example.com/media/1?size=medium"
+  large_url:
+    type: string
+    format: uri
+    description: Large size URL
+    example: "https://example.com/media/1?size=large"
+  type:
+    type: string
+    enum: [image, document, video]
+    example: "image"
+  mime_type:
+    type: string
+    example: "image/jpeg"
+  size:
+    type: integer
+    description: File size in bytes
+    example: 245760
+  dimensions:
+    type: string
+    description: Image dimensions (width x height)
+    example: "1920x1080"
+  collection:
+    type: string
+    enum: [featured, gallery, attachments]
+    example: "featured"
+  caption:
+    type: object
+    description: Media captions in all available languages
+    properties:
+      en:
+        type: string
+        example: "Competition announcement poster"
+      dv:
+        type: string
+        example: "މުބާރާތުގެ އިޢުލާނު ޕޯސްޓަރ"
+      ar:
+        type: string
+        example: "ملصق إعلان المسابقة"
+  alt_text:
+    type: string
+    description: Alternative text for accessibility
+    example: "Students working on robotics projects"
+  created_at:
+    type: string
+    format: date-time
+    example: "2025-09-12T09:45:00.000000Z"

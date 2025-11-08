@@ -1,0 +1,15 @@
+get:
+  summary: Get CSRF cookie for SPA
+  operationId: getCsrfCookie
+  tags:
+    - Authentication
+  description: Get a CSRF cookie for the SPA.
+  responses:
+    '204':
+      description: CSRF cookie set
+    '400':
+      description: Bad Request
+      content:
+        application/json:
+          schema:
+            $ref: '../components/schemas/ValidationError.yaml'

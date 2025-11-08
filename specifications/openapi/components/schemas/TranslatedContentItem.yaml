@@ -1,0 +1,10 @@
+type: object
+properties:
+  dv:
+    type: string
+  ar:
+    type: string
+  en:
+    type: string
+required:
+  - dv

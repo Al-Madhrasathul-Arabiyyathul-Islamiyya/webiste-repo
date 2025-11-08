@@ -1,0 +1,19 @@
+allOf:
+  - $ref: './BaseModel.yaml'
+  - type: object
+    properties:
+      status:
+        type: string
+        enum: [draft, published]
+      keywords:
+        type: array
+        items:
+          $ref: './TranslatedContentItem.yaml'
+      meta:
+        type: object
+        properties:
+          og_image:
+            type: string
+            format: uri
+          meta_description:
+            $ref: './TranslatedContentItem.yaml'

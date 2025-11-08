@@ -1,0 +1,6 @@
+name: language
+in: query
+required: false
+schema:
+  type: string
+  enum: [dv, ar, en]

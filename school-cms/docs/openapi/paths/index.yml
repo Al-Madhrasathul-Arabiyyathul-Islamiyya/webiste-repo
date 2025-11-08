@@ -1,0 +1,48 @@
+# Content APIs - News
+/news:
+  $ref: './news/news.yml'
+/news/{identifier}:
+  $ref: './news/newsIdentifier.yml'
+/news/{id}/view:
+  $ref: './news/newsIdView.yml'
+/news/{id}/share:
+  $ref: './news/newsIdShare.yml'
+
+# Content APIs - Activities
+/activities:
+  $ref: './activities/activities.yml'
+/activities/{identifier}:
+  $ref: './activities/activitiesIdentifier.yml'
+/activities/{id}/posts:
+  $ref: './activities/activitiesIdPosts.yml'
+
+# Content APIs - Events
+/events:
+  $ref: './events/events.yml'
+/events/{identifier}:
+  $ref: './events/eventsIdentifier.yml'
+
+# Content APIs - Pages
+/pages:
+  $ref: './pages/pages.yml'
+/pages/{identifier}:
+  $ref: './pages/pagesIdentifier.yml'
+
+# Enhanced Features - Featured Content
+/featured:
+  $ref: './featured/featured.yml'
+
+# Enhanced Features - Search
+/search:
+  $ref: './search/search.yml'
+
+/search/suggestions:
+  $ref: './search/suggestions.yml'
+
+# Enhanced Features - Media
+/media:
+  $ref: './media/media.yml'
+/media/{id}:
+  $ref: './media/mediaId.yml'
+/media/{id}/info:
+  $ref: './media/mediaIdInfo.yml'

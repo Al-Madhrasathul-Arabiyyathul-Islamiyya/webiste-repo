@@ -1,0 +1,194 @@
+get:
+  operationId: getEvent
+  tags: [Events]
+  summary: Get single event
+  description: |
+    Retrieve a single event by ID or slug with multilingual support.
+
+    **Public Response**: Localized content in requested language.
+    **Admin Response**: Full multilingual content with management data.
+  security:
+    - {}  # Public endpoint
+    - sanctumAuth: []  # Admin access
+  parameters:
+    - $ref: '../../components/parameters/common/identifier.yml'
+    - $ref: '../../components/parameters/common/language.yml'
+    - $ref: '../../components/parameters/common/acceptLanguage.yml'
+  responses:
+    '200':
+      description: Event retrieved successfully
+      content:
+        application/json:
+          schema:
+            allOf:
+              - $ref: '../../components/responses/ApiResponse.yml'
+              - type: object
+                properties:
+                  data:
+                    oneOf:
+                      - $ref: '../../components/schemas/public/EventPublic.yml'
+                      - $ref: '../../components/schemas/admin/EventAdmin.yml'
+    '404':
+      description: Event not found
+      content:
+        application/json:
+          schema:
+            $ref: '../../components/responses/ErrorResponse.yml'
+    '400':
+      description: Bad request
+      content:
+        application/json:
+          schema:
+            $ref: '../../components/responses/ErrorResponse.yml'
+
+put:
+  operationId: updateEvent
+  tags: [Events]
+  summary: Update event
+  description: |
+    Update an existing event with multilingual support.
+    Requires admin authentication and appropriate permissions.
+  security:
+    - sanctumAuth: []
+  parameters:
+    - $ref: '../../components/parameters/common/identifier.yml'
+  requestBody:
+    required: true
+    content:
+      application/json:
+        schema:
+          type: object
+          properties:
+            titles:
+              type: object
+              description: Event titles in available languages
+              properties:
+                en:
+                  type: string
+                  example: "Updated Science Fair 2025"
+                dv:
+                  type: string
+                  example: "އަޕްޑޭޓް ކުރެވުނު ސައިންސް ފެއާރ ٢٠٢٥"
+                ar:
+                  type: string
+                  example: "معرض العلوم المحدث ٢٠٢٥"
+            content:
+              type: object
+              description: Event description content
+              properties:
+                en:
+                  type: string
+                  example: "Updated details for science fair..."
+                dv:
+                  type: string
+                  example: "ސައިންސް ފެއާރއަށް އަޕްޑޭޓް ކުރެވުނު..."
+                ar:
+                  type: string
+                  example: "تفاصيل محدثة لمعرض العلوم..."
+            short_description:
+              type: object
+              description: Brief event summary
+              properties:
+                en:
+                  type: string
+                  example: "Enhanced science project showcase"
+                dv:
+                  type: string
+                  example: "ސައިންސް ޕްރޮޖެކްޓް ސޯ އަޕްގްރޭޑް"
+                ar:
+                  type: string
+                  example: "عرض محسن للمشاريع العلمية"
+            start_date:
+              type: string
+              format: date-time
+              example: "2025-10-16T09:00:00Z"
+            end_date:
+              type: string
+              format: date-time
+              example: "2025-10-16T16:00:00Z"
+            location:
+              type: object
+              description: Event location
+              properties:
+                en:
+                  type: string
+                  example: "Updated Main Hall"
+                dv:
+                  type: string
+                  example: "އަޕްޑޭޓް ކުރެވުނު މައި ހޯލް"
+                ar:
+                  type: string
+                  example: "القاعة الرئيسية المحدثة"
+            event_status_id:
+              type: integer
+              description: Event status (normalized relationship)
+              example: 2
+            featured:
+              type: boolean
+            is_featured:
+              type: boolean
+            tags:
+              type: array
+              items:
+                type: string
+              example: ["science", "fair", "education", "students", "updated"]
+            status:
+              type: string
+              enum: [draft, published, archived]
+  responses:
+    '200':
+      description: Event updated successfully
+      content:
+        application/json:
+          schema:
+            allOf:
+              - $ref: '../../components/responses/ApiResponse.yml'
+              - type: object
+                properties:
+                  data:
+                    $ref: '../../components/schemas/admin/EventAdmin.yml'
+    '404':
+      description: Event not found
+      content:
+        application/json:
+          schema:
+            $ref: '../../components/responses/ErrorResponse.yml'
+    '422':
+      description: Validation failed
+      content:
+        application/json:
+          schema:
+            $ref: '../../components/responses/ErrorResponse.yml'
+    '403':
+      description: Insufficient permissions
+      content:
+        application/json:
+          schema:
+            $ref: '../../components/responses/ErrorResponse.yml'
+
+delete:
+  operationId: deleteEvent
+  tags: [Events]
+  summary: Delete event
+  description: |
+    Delete an event permanently.
+    Requires admin authentication and appropriate permissions.
+  security:
+    - sanctumAuth: []
+  parameters:
+    - $ref: '../../components/parameters/common/identifier.yml'
+  responses:
+    '204':
+      description: Event deleted successfully
+    '404':
+      description: Event not found
+      content:
+        application/json:
+          schema:
+            $ref: '../../components/responses/ErrorResponse.yml'
+    '403':
+      description: Insufficient permissions
+      content:
+        application/json:
+          schema:
+            $ref: '../../components/responses/ErrorResponse.yml'

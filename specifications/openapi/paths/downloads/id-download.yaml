@@ -1,0 +1,26 @@
+get:
+    summary: Download the file
+    operationId: downloadFile
+    tags:
+      - Content
+    description: Download a file.
+    parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: integer
+    responses:
+      '200':
+        description: File download
+        content:
+          application/octet-stream:
+            schema:
+              type: string
+              format: binary
+      '404':
+        description: Download not found
+        content:
+          application/json:
+            schema:
+              $ref: '../../components/schemas/Error.yaml'

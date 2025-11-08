@@ -1,0 +1,54 @@
+page:
+  $ref: './common/page.yml'
+    
+perPage:
+  $ref: './common/perPage.yml'
+    
+# Language Parameters
+language:
+  $ref: './common/language.yml'
+    
+acceptLanguage:
+  $ref: './common/acceptLanguage.yml'
+    
+# Search Parameters
+search:
+  $ref: './common/search.yml'
+    
+# Sorting Parameters
+sortBy:
+  $ref: './common/sortBy.yml'
+    
+sortDirection:
+  $ref: './common/sortDirection.yml'
+    
+# Filter Parameters
+status:
+  $ref: './common/status.yml'
+    
+featured:
+  $ref: './common/featured.yml'
+    
+tags:
+  $ref: './common/tags.yml'
+    
+# Date Range Parameters
+dateFrom:
+  $ref: './common/dateFrom.yml'
+    
+dateTo:
+  $ref: './common/dateTo.yml'
+    
+# Author Parameter
+author:
+  $ref: './common/author.yml'
+    
+# Path Parameters
+id:
+  $ref: './common/id.yml'
+    
+slug:
+  $ref: './common/slug.yml'
+    
+identifier:
+  $ref: './common/identifier.yml'

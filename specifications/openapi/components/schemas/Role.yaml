@@ -1,0 +1,48 @@
+type: object
+properties:
+  id:
+    type: integer
+  name:
+    type: string
+    enum: 
+      - super_admin
+      - admin
+      - editor
+      - author
+      - moderator
+      # Dynamic resource roles created automatically per resource:
+      # Format: {resource_slug_or_id}_{role_type}
+      # Examples:
+      # - media_club_moderator (activity: full club management)
+      # - media_club_editor (activity: approve/publish club content)
+      # - media_club_author (activity: create club content only)
+      # - girl_guide_moderator (activity: full uniform body management)
+      # - girl_guide_editor (activity: approve/publish uniform body content)
+      # - girl_guide_author (activity: create uniform body content only)
+      # - about_us_editor (page: edit 'about-us' page)
+      # - news_manager (category: manage 'news' category content)
+      # - hr_department_coordinator (department: coordinate 'HR' department activities)
+  description:
+    type: string
+  resource_id:
+    type: [integer, string, 'null']
+    description: If present, this is a resource-specific role. Can be an integer ID or a string identifier (slug).
+  resource_type:
+    type: [string, 'null']
+    enum: [activity, page, category, department]
+    description: Type of resource this role belongs to (e.g., activity, page, category, department)
+  role_type:
+    type: [string, 'null']
+    enum: [moderator, editor, author]
+    description: Role level within the activity
+  permissions:
+    type: array
+    items:
+      type: string
+    description: List of permissions granted by this role
+  created_at:
+    type: string
+    format: date-time
+  updated_at:
+    type: string
+    format: date-time

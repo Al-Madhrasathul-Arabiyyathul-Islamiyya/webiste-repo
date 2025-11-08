@@ -1,0 +1,8 @@
+name: language
+in: query
+description: Content language preference
+required: false
+schema:
+  type: string
+  enum: [en, dv, ar]
+  example: dv

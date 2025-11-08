@@ -1,0 +1,15 @@
+allOf:
+  - $ref: './BaseModel.yaml'
+  - type: object
+    properties:
+      file_path:
+        type: string
+        format: uri
+      thumbnail_path:
+        type: string
+        format: uri
+      media_type:
+        type: string
+        enum: [image, document]
+      sort_order:
+        type: integer

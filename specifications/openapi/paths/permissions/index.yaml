@@ -1,0 +1,100 @@
+get:
+    summary: List all permissions
+    operationId: listPermissions
+    tags:
+      - Permissions
+    description: List all permissions.
+    security:
+      - bearerAuth: []
+    parameters:
+      - name: category
+        in: query
+        schema:
+          type: string
+          enum: [system, content, activity, media]
+      - name: activity_id
+        in: query
+        schema:
+          type: integer
+        description: Filter to permissions for specific activity
+    responses:
+      '200':
+        description: List of permissions
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                status:
+                  type: string
+                  enum: [success]
+                data:
+                  type: object
+                  properties:
+                    system:
+                      type: array
+                      items:
+                        $ref: '../../components/schemas/Permission.yaml'
+                      description: System-level permissions
+                    content:
+                      type: array
+                      items:
+                        $ref: '../../components/schemas/Permission.yaml'
+                      description: Content management permissions
+                    activities:
+                      type: object
+                      additionalProperties:
+                        type: array
+                        items:
+                          $ref: '../../components/schemas/Permission.yaml'
+                      description: Activity-specific permissions grouped by activity
+      '403':
+        description: Forbidden - Insufficient permissions
+        content:
+          application/json:
+            schema:
+              $ref: '../../components/schemas/Error.yaml'
+post:
+    summary: Create a new permission
+    operationId: createPermission
+    tags:
+      - Permissions
+    description: Create a new permission.
+    security:
+      - bearerAuth: []
+    requestBody:
+      required: true
+      content:
+        application/json:
+          schema:
+            type: object
+            properties:
+              name:
+                type: string
+              description:
+                type: string
+              category:
+                type: string
+                enum: [system, content, activity, media]
+            required:
+              - name
+              - category
+    responses:
+      '201':
+        description: Permission created
+        content:
+          application/json:
+            schema:
+              $ref: '../../components/schemas/Permission.yaml'
+      '400':
+        description: Validation error
+        content:
+          application/json:
+            schema:
+              $ref: '../../components/schemas/ValidationError.yaml'
+      '403':
+        description: Forbidden
+        content:
+          application/json:
+            schema:
+              $ref: '../../components/schemas/Error.yaml'

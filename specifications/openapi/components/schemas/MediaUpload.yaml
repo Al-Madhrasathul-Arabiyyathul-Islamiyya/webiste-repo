@@ -1,0 +1,35 @@
+type: object
+properties:
+  file:
+    type: string
+    format: binary
+  type:
+    type: string
+    enum: [image, document]
+  collection:
+    type: string
+    enum: [news, gallery, downloads]
+  meta:
+    type: object
+    properties:
+      alt_text:
+        type: string
+      description:
+        type: string
+      language:
+        type: string
+        enum: [dv, ar, en]
+      compression:
+        type: object
+        properties:
+          quality:
+            type: integer
+            minimum: 1
+            maximum: 100
+            default: 85
+          max_width:
+            type: integer
+            maximum: 2000
+          max_height:
+            type: integer
+            maximum: 2000

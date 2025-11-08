@@ -1,0 +1,31 @@
+type: object
+properties:
+  type:
+    type: string
+    enum: [news, event, page, gallery, download, announcement]
+  id:
+    type: integer
+  title:
+    type: string
+  description:
+    type: string
+  url:
+    type: string
+    format: uri
+  created_at:
+    type: string
+    format: date-time
+  relevance_score:
+    type: number
+    format: float
+  highlights:
+    type: object
+    properties:
+      title:
+        type: array
+        items:
+          type: string
+      content:
+        type: array
+        items:
+          type: string

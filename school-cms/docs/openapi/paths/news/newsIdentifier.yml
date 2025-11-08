@@ -1,0 +1,142 @@
+get:
+  tags: [News]
+  summary: Get single news article
+  description: |
+    Retrieve a single news article by ID or slug.
+    
+    **Public Access**: Only published articles accessible to unauthenticated users.
+    **Admin Access**: Can view unpublished articles based on permissions.
+  security:
+    - {}  # Public access to published content
+    - sanctumAuth: []  # Admin access to all content
+  parameters:
+    - $ref: '../../components/parameters/common/identifier.yml'
+    - $ref: '../../components/parameters/common/language.yml'
+    - $ref: '../../components/parameters/common/acceptLanguage.yml'
+  responses:
+    '200':
+      description: News article retrieved successfully
+      content:
+        application/json:
+          schema:
+            type: object
+            properties:
+              status:
+                type: string
+                example: success
+              data:
+                oneOf:
+                  - $ref: '../../components/schemas/public/NewsPublic.yml'
+                  - $ref: '../../components/schemas/admin/NewsAdmin.yml'
+              message:
+                type: string
+                example: "News retrieved successfully"
+              meta:
+                type: object
+    '404':
+      description: News article not found
+      content:
+        application/json:
+          schema:
+            $ref: '../../components/responses/ErrorResponse.yml'
+            
+put:
+  tags: [News]
+  summary: Update news article
+  description: Update an existing news article
+  security:
+    - sanctumAuth: []
+  parameters:
+    - $ref: '../../components/parameters/common/identifier.yml'
+  requestBody:
+    required: true
+    content:
+      application/json:
+        schema:
+          type: object
+          properties:
+            slug:
+              type: string
+              pattern: '^[a-z0-9-]+$'
+              maxLength: 255
+            news_category_id:
+              type: integer
+            titles:
+              type: object
+              properties:
+                en:
+                  type: string
+                  maxLength: 255
+                dv:
+                  type: string
+                  maxLength: 255
+                ar:
+                  type: string
+                  maxLength: 255
+            content:
+              type: object
+              properties:
+                en:
+                  type: string
+                dv:
+                  type: string
+                ar:
+                  type: string
+            short_description:
+              type: object
+              properties:
+                en:
+                  type: string
+                dv:
+                  type: string
+                ar:
+                  type: string
+            featured:
+              type: boolean
+            tags:
+              type: array
+              items:
+                type: string
+            media:
+              type: array
+              items:
+                type: integer
+            status:
+              type: string
+              enum: [draft, published, archived]
+  responses:
+    '200':
+      description: News article updated successfully
+      content:
+        application/json:
+          schema:
+            type: object
+            properties:
+              status:
+                type: string
+                example: success
+              data:
+                $ref: '../../components/schemas/admin/NewsAdmin.yml'
+              message:
+                type: string
+                example: "News updated successfully"
+    '404':
+      description: News article not found
+    '403':
+      description: Insufficient permissions
+      
+delete:
+  tags: [News]
+  summary: Delete news article
+  description: Delete a news article (requires appropriate permissions)
+  security:
+    - sanctumAuth: []
+  parameters:
+    - $ref: '../../components/parameters/common/identifier.yml'
+  responses:
+    '204':
+      description: News article deleted successfully
+    '404':
+      description: News article not found
+    '403':
+      description: Insufficient permissions

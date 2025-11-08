@@ -1,0 +1,140 @@
+get:
+    summary: Get event details
+    operationId: getEvent
+    tags:
+      - Content
+    description: Get a specific event.
+    parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: integer
+      - $ref: '../../components/parameters/languageParam.yaml'
+    responses:
+      '200':
+        description: Event details
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                status:
+                  type: string
+                  enum: [success]
+                data:
+                  $ref: '../../components/schemas/Event.yaml'
+      '404':
+        description: Event not found
+        content:
+          application/json:
+            schema:
+              $ref: '../../components/schemas/Error.yaml'
+put:
+    summary: Update event
+    operationId: updateEvent
+    tags:
+      - Content
+    description: Update an event.
+    security:
+      - bearerAuth: []
+    parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: integer
+    requestBody:
+      required: true
+      content:
+        application/json:
+          schema:
+            type: object
+            properties:
+              titles:
+                $ref: '../../components/schemas/TranslatedContentItem.yaml'
+              descriptions:
+                $ref: '../../components/schemas/TranslatedContentItem.yaml'
+              start_datetime:
+                type: string
+                format: date-time
+              end_datetime:
+                type: string
+                format: date-time
+              venue:
+                type: string
+              status:
+                type: string
+                enum: [upcoming, ongoing, completed]
+              keywords:
+                type: array
+                items:
+                  $ref: '../../components/schemas/TranslatedContentItem.yaml'
+              meta:
+                type: object
+                properties:
+                  og_image:
+                    type: string
+                    format: uri
+                  meta_description:
+                    $ref: '../../components/schemas/TranslatedContentItem.yaml'
+    responses:
+      '200':
+        description: Event updated
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                status:
+                  type: string
+                  enum: [success]
+                data:
+                  $ref: '../../components/schemas/Event.yaml'
+      '400':
+        description: Validation error
+        content:
+          application/json:
+            schema:
+              $ref: '../../components/schemas/ValidationError.yaml'
+      '403':
+        description: Forbidden - Insufficient permissions
+        content:
+          application/json:
+            schema:
+              $ref: '../../components/schemas/Error.yaml'
+      '404':
+        description: Event not found
+        content:
+          application/json:
+            schema:
+              $ref: '../../components/schemas/Error.yaml'
+delete:
+    summary: Delete event
+    operationId: deleteEvent
+    tags:
+      - Content
+    description: Delete an event.
+    security:
+      - bearerAuth: []
+    parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: integer
+    responses:
+      '204':
+        description: Event deleted
+      '403':
+        description: Forbidden - Insufficient permissions
+        content:
+          application/json:
+            schema:
+              $ref: '../../components/schemas/Error.yaml'
+      '404':
+        description: Event not found
+        content:
+          application/json:
+            schema:
+              $ref: '../../components/schemas/Error.yaml'

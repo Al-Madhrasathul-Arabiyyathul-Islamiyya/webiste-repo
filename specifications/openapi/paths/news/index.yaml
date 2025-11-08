@@ -1,0 +1,111 @@
+get:
+  summary: List news articles
+  operationId: listNews
+  tags:
+    - Content
+  description: List all news articles.
+  parameters:
+    - $ref: '../../components/parameters/languageParam.yaml'
+    - $ref: '../../components/parameters/pageParam.yaml'
+    - $ref: '../../components/parameters/perPageParam.yaml'
+    - name: status
+      in: query
+      schema:
+        type: string
+        enum: [draft, published]
+    - name: featured
+      in: query
+      schema:
+        type: boolean
+  responses:
+    '200':
+      description: List of news articles
+      content:
+        application/json:
+          schema:
+            type: object
+            properties:
+              status:
+                type: string
+                enum: [success]
+              data:
+                type: array
+                items:
+                  $ref: '../../components/schemas/News.yaml'
+              meta:
+                $ref: '../../components/schemas/Pagination.yaml'
+    '400':
+      description: Bad request
+      content:
+        application/json:
+          schema:
+            $ref: '../../components/schemas/ValidationError.yaml'
+post:
+  summary: Create news article
+  operationId: createNews
+  tags:
+    - Content
+  description: Create a new news article.
+  security:
+    - bearerAuth: []
+  requestBody:
+    required: true
+    content:
+      application/json:
+        schema:
+          type: object
+          properties:
+            titles:
+              $ref: '../../components/schemas/TranslatedContentItem.yaml'
+            contents:
+              $ref: '../../components/schemas/TranslatedContentItem.yaml'
+            status:
+              type: string
+              enum: [draft, published]
+            featured:
+              type: boolean
+            keywords:
+              type: array
+              items:
+                $ref: '../../components/schemas/TranslatedContentItem.yaml'
+            meta:
+              type: object
+              properties:
+                og_image:
+                  type: string
+                  format: uri
+                meta_description:
+                  $ref: '../../components/schemas/TranslatedContentItem.yaml'
+            media:
+              type: array
+              items:
+                type: integer
+                description: Media IDs
+          required:
+            - titles
+            - contents
+  responses:
+    '201':
+      description: News article created
+      content:
+        application/json:
+          schema:
+            type: object
+            properties:
+              status:
+                type: string
+                enum: [success]
+              data:
+                $ref: '../../components/schemas/News.yaml'
+    '400':
+      description: Validation error
+      content:
+        application/json:
+          schema:
+            $ref: '../../components/schemas/ValidationError.yaml'
+    '403':
+      description: Forbidden - Insufficient permissions
+      content:
+        application/json:
+          schema:
+            $ref: '../../components/schemas/Error.yaml'

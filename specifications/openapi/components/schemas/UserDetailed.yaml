@@ -1,0 +1,16 @@
+allOf:
+  - $ref: './User.yaml'
+  - type: object
+    properties:
+      roles:
+        type: array
+        items:
+          $ref: './Role.yaml'
+      permissions:
+        type: array
+        items:
+          type: string
+          description: List of permissions derived from roles
+      google_id:
+        type: string
+        description: Google Workspace account ID

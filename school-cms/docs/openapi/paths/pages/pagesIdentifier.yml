@@ -1,0 +1,182 @@
+get:
+  operationId: getPage
+  tags: [Pages]
+  summary: Get single page
+  description: |
+    Retrieve a single page by ID or slug with multilingual support.
+
+    **Public Response**: Localized content in requested language.
+    **Admin Response**: Full multilingual content with management data.
+  security:
+    - {}  # Public endpoint
+    - sanctumAuth: []  # Admin access
+  parameters:
+    - $ref: '../../components/parameters/common/identifier.yml'
+    - $ref: '../../components/parameters/common/language.yml'
+    - $ref: '../../components/parameters/common/acceptLanguage.yml'
+  responses:
+    '200':
+      description: Page retrieved successfully
+      content:
+        application/json:
+          schema:
+            allOf:
+              - $ref: '../../components/responses/ApiResponse.yml'
+              - type: object
+                properties:
+                  data:
+                    oneOf:
+                      - $ref: '../../components/schemas/public/PagePublic.yml'
+                      - $ref: '../../components/schemas/admin/PageAdmin.yml'
+    '404':
+      description: Page not found
+      content:
+        application/json:
+          schema:
+            $ref: '../../components/responses/ErrorResponse.yml'
+    '400':
+      description: Bad request
+      content:
+        application/json:
+          schema:
+            $ref: '../../components/responses/ErrorResponse.yml'
+
+put:
+  operationId: updatePage
+  tags: [Pages]
+  summary: Update page
+  description: |
+    Update an existing page with multilingual support.
+    Requires admin authentication and appropriate permissions.
+  security:
+    - sanctumAuth: []
+  parameters:
+    - $ref: '../../components/parameters/common/identifier.yml'
+  requestBody:
+    required: true
+    content:
+      application/json:
+        schema:
+          type: object
+          properties:
+            titles:
+              type: object
+              description: Page titles in available languages
+              properties:
+                en:
+                  type: string
+                  example: "Updated About Our School"
+                dv:
+                  type: string
+                  example: "އަޕްޑޭޓް - އަހަރެމެންގެ މަދަރުސާ އާބެހޭ"
+                ar:
+                  type: string
+                  example: "محدث - حول مدرستنا"
+            content:
+              type: object
+              description: Page content
+              properties:
+                en:
+                  type: string
+                  example: "Updated content about our school..."
+                dv:
+                  type: string
+                  example: "މަދަރުސާ އާބެހޭ އަޕްޑޭޓް..."
+                ar:
+                  type: string
+                  example: "محتوى محدث عن مدرستنا..."
+            short_description:
+              type: object
+              description: Brief page summary
+              properties:
+                en:
+                  type: string
+                  example: "Updated information about our school"
+                dv:
+                  type: string
+                  example: "މަދަރުސާ އާބެހޭ އަޕްޑޭޓް މަޢުލޫމާތު"
+                ar:
+                  type: string
+                  example: "معلومات محدثة عن مدرستنا"
+            page_content_type_id:
+              type: integer
+              description: Page content type (normalized relationship)
+              example: 1
+            parent_id:
+              type: integer
+              description: Parent page ID for hierarchical structure
+              example: null
+            featured:
+              type: boolean
+            in_menu:
+              type: boolean
+              description: Whether page should appear in navigation menu
+            menu_order:
+              type: integer
+              description: Order in navigation menu
+              example: 5
+            tags:
+              type: array
+              items:
+                type: string
+              example: ["about", "history", "mission", "updated"]
+            status:
+              type: string
+              enum: [draft, published, archived]
+  responses:
+    '200':
+      description: Page updated successfully
+      content:
+        application/json:
+          schema:
+            allOf:
+              - $ref: '../../components/responses/ApiResponse.yml'
+              - type: object
+                properties:
+                  data:
+                    $ref: '../../components/schemas/admin/PageAdmin.yml'
+    '404':
+      description: Page not found
+      content:
+        application/json:
+          schema:
+            $ref: '../../components/responses/ErrorResponse.yml'
+    '422':
+      description: Validation failed
+      content:
+        application/json:
+          schema:
+            $ref: '../../components/responses/ErrorResponse.yml'
+    '403':
+      description: Insufficient permissions
+      content:
+        application/json:
+          schema:
+            $ref: '../../components/responses/ErrorResponse.yml'
+
+delete:
+  operationId: deletePage
+  tags: [Pages]
+  summary: Delete page
+  description: |
+    Delete a page permanently.
+    Requires admin authentication and appropriate permissions.
+  security:
+    - sanctumAuth: []
+  parameters:
+    - $ref: '../../components/parameters/common/identifier.yml'
+  responses:
+    '204':
+      description: Page deleted successfully
+    '404':
+      description: Page not found
+      content:
+        application/json:
+          schema:
+            $ref: '../../components/responses/ErrorResponse.yml'
+    '403':
+      description: Insufficient permissions
+      content:
+        application/json:
+          schema:
+            $ref: '../../components/responses/ErrorResponse.yml'

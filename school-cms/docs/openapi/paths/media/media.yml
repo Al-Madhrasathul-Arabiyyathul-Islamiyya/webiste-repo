@@ -1,0 +1,97 @@
+post:
+  tags: [Media]
+  summary: Upload media file
+  description: |
+    Upload a new media file with automatic optimization and metadata extraction.
+    
+    **Features**:
+    - Automatic format detection and validation
+    - Virus scanning (if enabled)
+    - Metadata extraction (EXIF, dimensions, etc.)
+    - Thumbnail generation
+    - Multiple file upload support
+  security:
+    - sanctumAuth: []
+  requestBody:
+    required: true
+    content:
+      multipart/form-data:
+        schema:
+          type: object
+          required:
+            - file
+          properties:
+            file:
+              type: string
+              format: binary
+              description: Media file to upload
+            files:
+              type: array
+              items:
+                type: string
+                format: binary
+              description: Multiple files to upload (alternative to single file)
+            collection:
+              type: string
+              enum: [featured, gallery, attachments, documents]
+              default: "attachments"
+              description: Media collection/category
+            alt_text:
+              type: string
+              maxLength: 255
+              description: Alternative text for accessibility
+              example: "Students working on robotics projects"
+            caption:
+              type: object
+              description: Media caption in multiple languages
+              properties:
+                en:
+                  type: string
+                  example: "Competition announcement poster"
+                dv:
+                  type: string
+                  example: "މުބާރާތުގެ އިޢުލާނު ޕޯސްޓަރ"
+                ar:
+                  type: string
+                  example: "ملصق إعلان المسابقة"
+  responses:
+    '201':
+      description: Media uploaded successfully
+      content:
+        application/json:
+          schema:
+            type: object
+            properties:
+              status:
+                type: string
+                example: "success"
+              data:
+                oneOf:
+                  - $ref: '../../components/schemas/admin/MediaAdmin.yml'
+                  - type: array
+                    items:
+                      $ref: '../../components/schemas/admin/MediaAdmin.yml'
+                    description: Multiple uploaded files
+              message:
+                type: string
+                example: "Media uploaded successfully"
+              meta:
+                type: object
+    '422':
+      description: Upload validation failed
+      content:
+        application/json:
+          schema:
+            $ref: '../../components/responses/ErrorResponse.yml'
+            example:
+              status: "error"
+              message: "File upload validation failed"
+              error_code: "MEDIA_UPLOAD_FAILED"
+              errors:
+                file: ["The file must be an image or document under 10MB"]
+    '413':
+      description: File too large
+      content:
+        application/json:
+          schema:
+            $ref: '../../components/responses/ErrorResponse.yml'

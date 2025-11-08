@@ -1,0 +1,154 @@
+get:
+  operationId: listActivityPosts
+  tags: [Activities, Posts]
+  summary: List activity posts
+  description: |
+    Retrieve posts associated with a specific activity.
+    Supports pagination and multilingual content.
+  security:
+    - {}  # Public endpoint
+    - sanctumAuth: []  # Admin access
+  parameters:
+    - $ref: '../../components/parameters/common/id.yml'
+    - $ref: '../../components/parameters/common/page.yml'
+    - $ref: '../../components/parameters/common/perPage.yml'
+    - $ref: '../../components/parameters/common/language.yml'
+    - $ref: '../../components/parameters/common/acceptLanguage.yml'
+    - $ref: '../../components/parameters/common/search.yml'
+    - $ref: '../../components/parameters/common/sortBy.yml'
+    - $ref: '../../components/parameters/common/sortDirection.yml'
+    - $ref: '../../components/parameters/common/status.yml'
+    - $ref: '../../components/parameters/common/featured.yml'
+  responses:
+    '200':
+      description: Activity posts retrieved successfully
+      content:
+        application/json:
+          schema:
+            allOf:
+              - $ref: '../../components/responses/PaginatedResponse.yml'
+              - type: object
+                properties:
+                  data:
+                    type: array
+                    items:
+                      oneOf:
+                        - $ref: '../../components/schemas/public/ActivityPostPublic.yml'
+                        - $ref: '../../components/schemas/admin/ActivityPostAdmin.yml'
+    '404':
+      description: Activity not found
+      content:
+        application/json:
+          schema:
+            $ref: '../../components/responses/ErrorResponse.yml'
+    '400':
+      description: Bad request - invalid parameters
+      content:
+        application/json:
+          schema:
+            $ref: '../../components/responses/ErrorResponse.yml'
+
+post:
+  operationId: createActivityPost
+  tags: [Activities, Posts]
+  summary: Create activity post
+  description: |
+    Create a new post for a specific activity.
+    Requires admin authentication and activity access.
+  security:
+    - sanctumAuth: []
+  parameters:
+    - $ref: '../../components/parameters/common/id.yml'
+  requestBody:
+    required: true
+    content:
+      application/json:
+        schema:
+          type: object
+          required: [titles, content]
+          properties:
+            titles:
+              type: object
+              description: Post titles in available languages
+              properties:
+                en:
+                  type: string
+                  example: "Weekly Meeting Summary"
+                dv:
+                  type: string
+                  example: "ހަފްތާއީ ބައްދަލުވުމުގެ ހުލާސާ"
+                ar:
+                  type: string
+                  example: "ملخص الاجتماع الأسبوعي"
+            content:
+              type: object
+              description: Post content
+              properties:
+                en:
+                  type: string
+                  example: "This week we discussed upcoming projects..."
+                dv:
+                  type: string
+                  example: "މި ހަފްތާ އަބަދުވެސް ކުރިއަށް އާއްސަ..."
+                ar:
+                  type: string
+                  example: "هذا الأسبوع ناقشنا المشاريع القادمة..."
+            short_description:
+              type: object
+              description: Brief post summary
+              properties:
+                en:
+                  type: string
+                  example: "Weekly robotics club meeting"
+                dv:
+                  type: string
+                  example: "ހަފްތާއީ ރޯބޮޓިކްސް ބައްދަލުވުން"
+                ar:
+                  type: string
+                  example: "اجتماع نادي الروبوتات الأسبوعي"
+            post_type_id:
+              type: integer
+              description: Post type (normalized relationship)
+              example: 1
+            featured:
+              type: boolean
+              default: false
+            tags:
+              type: array
+              items:
+                type: string
+              example: ["meeting", "summary", "weekly"]
+            status:
+              type: string
+              enum: [draft, published, archived]
+              default: draft
+  responses:
+    '201':
+      description: Activity post created successfully
+      content:
+        application/json:
+          schema:
+            allOf:
+              - $ref: '../../components/responses/ApiResponse.yml'
+              - type: object
+                properties:
+                  data:
+                    $ref: '../../components/schemas/admin/ActivityPostAdmin.yml'
+    '404':
+      description: Activity not found
+      content:
+        application/json:
+          schema:
+            $ref: '../../components/responses/ErrorResponse.yml'
+    '422':
+      description: Validation failed
+      content:
+        application/json:
+          schema:
+            $ref: '../../components/responses/ErrorResponse.yml'
+    '403':
+      description: Insufficient permissions
+      content:
+        application/json:
+          schema:
+            $ref: '../../components/responses/ErrorResponse.yml'

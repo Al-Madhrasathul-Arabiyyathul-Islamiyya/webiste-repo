@@ -1,0 +1,7 @@
+name: Accept-Language
+in: header
+description: Preferred content language
+required: false
+schema:
+  type: string
+  example: dv

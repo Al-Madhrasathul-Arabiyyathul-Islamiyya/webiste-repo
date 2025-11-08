@@ -1,0 +1,110 @@
+get:
+    summary: List activities
+    operationId: listActivities
+    tags:
+      - Content
+    description: List all activities.
+    parameters:
+      - $ref: '../../components/parameters/languageParam.yaml'
+      - $ref: '../../components/parameters/pageParam.yaml'
+      - $ref: '../../components/parameters/perPageParam.yaml'
+      - name: type
+        in: query
+        schema:
+          type: string
+          enum: [club, uniform_body]
+      - name: status
+        in: query
+        schema:
+          type: string
+          enum: [active, inactive]
+    responses:
+      '200':
+        description: List of activities
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                status:
+                  type: string
+                  enum: [success]
+                data:
+                  type: array
+                  items:
+                    $ref: '../../components/schemas/Activity.yaml'
+                meta:
+                  $ref: '../../components/schemas/Pagination.yaml'
+      '400':
+        description: Bad request
+        content:
+          application/json:
+            schema:
+              $ref: '../../components/schemas/ValidationError.yaml'
+post:
+    summary: Create activity
+    operationId: createActivity
+    tags:
+      - Content
+    description: Create a new activity.
+    security:
+      - bearerAuth: []
+    requestBody:
+      required: true
+      content:
+        application/json:
+          schema:
+            type: object
+            properties:
+              type:
+                type: string
+                enum: [club, uniform_body]
+              titles:
+                $ref: '../../components/schemas/TranslatedContentItem.yaml'
+              descriptions:
+                $ref: '../../components/schemas/TranslatedContentItem.yaml'
+              activity_status:
+                type: string
+                enum: [active, inactive]
+              keywords:
+                type: array
+                items:
+                  $ref: '../../components/schemas/TranslatedContentItem.yaml'
+              meta:
+                type: object
+                properties:
+                  og_image:
+                    type: string
+                    format: uri
+                  meta_description:
+                    $ref: '../../components/schemas/TranslatedContentItem.yaml'
+            required:
+              - type
+              - titles
+              - descriptions
+              - activity_status
+    responses:
+      '201':
+        description: Activity created
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                status:
+                  type: string
+                  enum: [success]
+                data:
+                  $ref: '../../components/schemas/Activity.yaml'
+      '400':
+        description: Validation error
+        content:
+          application/json:
+            schema:
+              $ref: '../../components/schemas/ValidationError.yaml'
+      '403':
+        description: Forbidden - Insufficient permissions
+        content:
+          application/json:
+            schema:
+              $ref: '../../components/schemas/Error.yaml'

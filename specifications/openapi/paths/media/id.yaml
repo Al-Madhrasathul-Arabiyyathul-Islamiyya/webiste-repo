@@ -1,0 +1,101 @@
+get:
+    summary: Get media details
+    operationId: getMedia
+    tags:
+      - Media
+    description: Get a specific media file.
+    parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: integer
+    responses:
+      '200':
+        description: Media details
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                status:
+                  type: string
+                  enum: [success]
+                data:
+                  $ref: '../../components/schemas/Media.yaml'
+      '404':
+        description: Media not found
+        content:
+          application/json:
+            schema:
+              $ref: '../../components/schemas/Error.yaml'
+put:
+    summary: Update media metadata
+    operationId: updateMedia
+    tags:
+      - Media
+    description: Update a media file.
+    security:
+      - bearerAuth: []
+    parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: integer
+    requestBody:
+      required: true
+      content:
+        application/json:
+          schema:
+            type: object
+            properties:
+              meta:
+                type: object
+                properties:
+                  alt_text:
+                    type: string
+                  description:
+                    type: string
+    responses:
+      '200':
+        description: Media updated
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                status:
+                  type: string
+                  enum: [success]
+                data:
+                  $ref: '../../components/schemas/Media.yaml'
+      '404':
+        description: Media not found
+        content:
+          application/json:
+            schema:
+              $ref: '../../components/schemas/Error.yaml'
+delete:
+    summary: Delete media
+    operationId: deleteMedia
+    tags:
+      - Media
+    description: Delete a media file.
+    security:
+      - bearerAuth: []
+    parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: integer
+    responses:
+      '204':
+        description: Media deleted
+      '404':
+        description: Media not found
+        content:
+          application/json:
+            schema:
+              $ref: '../../components/schemas/Error.yaml'

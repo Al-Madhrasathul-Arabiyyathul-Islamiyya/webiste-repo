@@ -1,0 +1,8 @@
+name: date_from
+in: query
+description: Start date for date range filter (YYYY-MM-DD)
+required: false
+schema:
+  type: string
+  format: date
+  example: "2025-01-01"

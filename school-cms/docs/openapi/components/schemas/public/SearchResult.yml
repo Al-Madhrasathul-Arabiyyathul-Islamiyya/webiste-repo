@@ -1,0 +1,87 @@
+type: object
+description: Individual search result item
+required:
+  - id
+  - type
+  - title
+  - excerpt
+  - url
+  - relevance_score
+properties:
+  id:
+    type: integer
+    description: Content item ID
+    example: 1
+  type:
+    type: string
+    description: Content type
+    enum: [news, event, activity, page, activity_post, download, gallery, announcement]
+    example: "news"
+  title:
+    type: string
+    description: Content title in requested language
+    example: "ރޯބޮޓިކްސް މުބާރާތް ٢٠٢٥"
+  excerpt:
+    type: string
+    description: Content excerpt with search highlights
+    maxLength: 200
+    example: "ދަރިވަރުންނަށް **ރޯބޮޓިކްސް** މުބާރާތް އަހަރީ ޕްރޮގްރާމެއް..."
+  url:
+    type: string
+    format: uri
+    description: Direct URL to content item
+    example: "/api/v1/news/1"
+  slug:
+    type: string
+    description: URL-friendly identifier
+    example: "robotics-competition-2025"
+  relevance_score:
+    type: number
+    format: float
+    description: Search relevance score (0.0 to 1.0)
+    minimum: 0.0
+    maximum: 1.0
+    example: 0.89
+  published_at:
+    type: string
+    format: date-time
+    description: Publication timestamp
+    example: "2025-09-13T10:30:00.000000Z"
+  category:
+    type: object
+    description: Content category (if applicable)
+    properties:
+      id:
+        type: integer
+        example: 1
+      name:
+        type: string
+        example: "academic"
+      display_name:
+        type: string
+        example: "ތަޢުލީމީ"
+  tags:
+    type: array
+    items:
+      type: string
+    description: Content tags that matched the search
+    example: ["robotics", "competition", "stem"]
+  featured_image:
+    type: string
+    format: uri
+    description: Thumbnail image URL
+    example: "https://example.com/media/1?size=thumbnail"
+  view_count:
+    type: integer
+    description: Content popularity metric
+    example: 1250
+  author:
+    type: object
+    description: Content author (if applicable)
+    properties:
+      id:
+        type: integer
+        example: 4
+      name:
+        type: string
+        example: "Content Author"

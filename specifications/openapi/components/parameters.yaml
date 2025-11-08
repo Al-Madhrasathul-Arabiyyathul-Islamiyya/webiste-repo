@@ -1,0 +1,7 @@
+parameters:
+  languageParam:
+    $ref: "./parameters/languageParam.yaml"
+  pageParam:
+    $ref: "./parameters/pageParam.yaml"
+  perPageParam:
+    $ref: "./parameters/perPageParam.yaml"

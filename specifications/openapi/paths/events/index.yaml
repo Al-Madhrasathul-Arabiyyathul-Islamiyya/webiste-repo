@@ -1,0 +1,121 @@
+get:
+    summary: List events
+    operationId: listEvents
+    tags:
+      - Content
+    description: List all events.
+    parameters:
+      - $ref: '../../components/parameters/languageParam.yaml'
+      - $ref: '../../components/parameters/pageParam.yaml'
+      - $ref: '../../components/parameters/perPageParam.yaml'
+      - name: from
+        in: query
+        schema:
+          type: string
+          format: date
+      - name: to
+        in: query
+        schema:
+          type: string
+          format: date
+      - name: status
+        in: query
+        schema:
+          type: string
+          enum: [upcoming, ongoing, completed]
+    responses:
+      '200':
+        description: List of events
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                status:
+                  type: string
+                  enum: [success]
+                data:
+                  type: array
+                  items:
+                    $ref: '../../components/schemas/Event.yaml'
+                meta:
+                  $ref: '../../components/schemas/Pagination.yaml'
+      '400':
+        description: Bad request
+        content:
+          application/json:
+            schema:
+              $ref: '../../components/schemas/ValidationError.yaml'
+post:
+    summary: Create event
+    operationId: createEvent
+    tags:
+      - Content
+    description: Create a new event.
+    security:
+      - bearerAuth: []
+    requestBody:
+      required: true
+      content:
+        application/json:
+          schema:
+            type: object
+            properties:
+              titles:
+                $ref: '../../components/schemas/TranslatedContentItem.yaml'
+              descriptions:
+                $ref: '../../components/schemas/TranslatedContentItem.yaml'
+              start_datetime:
+                type: string
+                format: date-time
+              end_datetime:
+                type: string
+                format: date-time
+              venue:
+                type: string
+              status:
+                type: string
+                enum: [upcoming, ongoing, completed]
+              keywords:
+                type: array
+                items:
+                  $ref: '../../components/schemas/TranslatedContentItem.yaml'
+              meta:
+                type: object
+                properties:
+                  og_image:
+                    type: string
+                    format: uri
+                  meta_description:
+                    $ref: '../../components/schemas/TranslatedContentItem.yaml'
+            required:
+              - titles
+              - descriptions
+              - start_datetime
+              - end_datetime
+              - venue
+    responses:
+      '201':
+        description: Event created
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                status:
+                  type: string
+                  enum: [success]
+                data:
+                  $ref: '../../components/schemas/Event.yaml'
+      '400':
+        description: Validation error
+        content:
+          application/json:
+            schema:
+              $ref: '../../components/schemas/ValidationError.yaml'
+      '403':
+        description: Forbidden - Insufficient permissions
+        content:
+          application/json:
+            schema:
+              $ref: '../../components/schemas/Error.yaml'

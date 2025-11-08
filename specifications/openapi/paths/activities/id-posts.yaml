@@ -1,0 +1,116 @@
+get:
+    summary: List posts for an activity
+    operationId: listActivityPosts
+    tags:
+      - Content
+    description: List all posts for an activity.
+    parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: integer
+      - $ref: '../../components/parameters/languageParam.yaml'
+      - $ref: '../../components/parameters/pageParam.yaml'
+      - $ref: '../../components/parameters/perPageParam.yaml'
+      - name: status
+        in: query
+        schema:
+          type: string
+          enum: [draft, published]
+    responses:
+      '200':
+        description: List of activity posts
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                status:
+                  type: string
+                  enum: [success]
+                data:
+                  type: array
+                  items:
+                    $ref: '../../components/schemas/ActivityPost.yaml'
+                meta:
+                  $ref: '../../components/schemas/Pagination.yaml'
+      '404':
+        description: Activity not found
+        content:
+          application/json:
+            schema:
+              $ref: '../../components/schemas/Error.yaml'
+post:
+    summary: Create post for an activity
+    operationId: createActivityPost
+    tags:
+      - Content
+    description: Create a new post for an activity.
+    security:
+      - bearerAuth: []
+    parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: integer
+    requestBody:
+      required: true
+      content:
+        application/json:
+          schema:
+            type: object
+            properties:
+              titles:
+                $ref: '../../components/schemas/TranslatedContentItem.yaml'
+              contents:
+                $ref: '../../components/schemas/TranslatedContentItem.yaml'
+              status:
+                type: string
+                enum: [draft, published]
+              keywords:
+                type: array
+                items:
+                  $ref: '../../components/schemas/TranslatedContentItem.yaml'
+              meta:
+                type: object
+                properties:
+                  og_image:
+                    type: string
+                  meta_description:
+                    $ref: '../../components/schemas/TranslatedContentItem.yaml'
+            required:
+              - titles
+              - contents
+    responses:
+      '201':
+        description: Activity post created
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                status:
+                  type: string
+                  enum: [success]
+                data:
+                  $ref: '../../components/schemas/ActivityPost.yaml'
+      '400':
+        description: Validation error
+        content:
+          application/json:
+            schema:
+              $ref: '../../components/schemas/ValidationError.yaml'
+      '403':
+        description: Forbidden - Insufficient permissions
+        content:
+          application/json:
+            schema:
+              $ref: '../../components/schemas/Error.yaml'
+      '404':
+        description: Activity not found
+        content:
+          application/json:
+            schema:
+              $ref: '../../components/schemas/Error.yaml'

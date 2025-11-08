@@ -1,0 +1,81 @@
+get:
+    summary: Global search across all content types
+    operationId: search
+    tags:
+      - Search
+    description: Perform a global search.
+    parameters:
+      - name: q
+        in: query
+        required: true
+        schema:
+          type: string
+          minLength: 2
+      - name: type
+        in: query
+        schema:
+          type: string
+          enum: [news, event, page, gallery, download, announcement]
+      - $ref: '../../components/parameters/languageParam.yaml'
+      - $ref: '../../components/parameters/pageParam.yaml'
+      - $ref: '../../components/parameters/perPageParam.yaml'
+      - name: relevance
+        in: query
+        schema:
+          type: string
+          enum: [relevance, date]
+          default: relevance
+      - name: from_date
+        in: query
+        schema:
+          type: string
+          format: date
+      - name: to_date
+        in: query
+        schema:
+          type: string
+          format: date
+    responses:
+      '200':
+        description: Search results
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                status:
+                  type: string
+                  enum: [success]
+                data:
+                  type: object
+                  properties:
+                    results:
+                      type: array
+                      items:
+                        $ref: '../../components/schemas/SearchResult.yaml'
+                meta:
+                  allOf:
+                    - $ref: '../../components/schemas/Pagination.yaml'
+                    - type: object
+                      properties:
+                        total_by_type:
+                          type: object
+                          properties:
+                            news:
+                              type: integer
+                            events:
+                              type: integer
+                            pages:
+                              type: integer
+                            galleries:
+                              type: integer
+                            downloads:
+                              type: integer
+                            announcements:
+                              type: integer
+      '400':
+        description: Invalid search parameters
+        content:
+          application/json:
+            schema:
+              $ref: '../../components/schemas/ValidationError.yaml'

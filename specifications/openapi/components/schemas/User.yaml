@@ -1,0 +1,22 @@
+type: object
+properties:
+  id:
+    type: integer
+  name_dv:
+    type: string
+  name_ar:
+    type: string
+  name_en:
+    type: string
+  designation_dv:
+    type: string
+  designation_ar:
+    type: string
+  designation_en:
+    type: string
+  email:
+    type: string
+    format: email
+  status:
+    type: string
+    enum: [active, inactive]

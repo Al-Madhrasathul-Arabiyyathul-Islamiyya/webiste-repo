@@ -1,0 +1,37 @@
+# Common schemas
+ApiResponse:
+  $ref: '../responses/ApiResponse.yml'
+PaginatedResponse:
+  $ref: '../responses/PaginatedResponse.yml'
+ErrorResponse:
+  $ref: '../responses/ErrorResponse.yml'
+PaginationMeta:
+  $ref: './common/PaginationMeta.yml'
+PaginationLinks:
+  $ref: './common/PaginationLinks.yml'
+
+# Admin API schemas (multilingual, full management data)
+NewsAdmin:
+  $ref: './admin/NewsAdmin.yml'
+MediaAdmin:
+  $ref: './admin/MediaAdmin.yml'
+ActivityAdmin:
+  $ref: './admin/ActivityAdmin.yml'
+EventAdmin:
+  $ref: './admin/EventAdmin.yml'
+PageAdmin:
+  $ref: './admin/PageAdmin.yml'
+
+# Public API schemas (localized, performance optimized)
+NewsPublic:
+  $ref: './public/NewsPublic.yml'
+MediaPublic:
+  $ref: './public/MediaPublic.yml'
+ActivityPublic:
+  $ref: './public/ActivityPublic.yml'
+EventPublic:
+  $ref: './public/EventPublic.yml'
+PagePublic:
+  $ref: './public/PagePublic.yml'
+SearchResult:
+  $ref: './public/SearchResult.yml'

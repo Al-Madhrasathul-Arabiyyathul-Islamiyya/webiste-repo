@@ -1,0 +1,42 @@
+get:
+    summary: List media files
+    operationId: listMedia
+    tags:
+      - Media
+    description: List all media files.
+    parameters:
+      - $ref: '../../components/parameters/pageParam.yaml'
+      - $ref: '../../components/parameters/perPageParam.yaml'
+      - name: type
+        in: query
+        schema:
+          type: string
+          enum: [image, document]
+      - name: collection
+        in: query
+        schema:
+          type: string
+          enum: [news, gallery, downloads]
+    responses:
+      '200':
+        description: List of media files
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                status:
+                  type: string
+                  enum: [success]
+                data:
+                  type: array
+                  items:
+                    $ref: '../../components/schemas/Media.yaml'
+                meta:
+                  $ref: '../../components/schemas/Pagination.yaml'
+      '400':
+        description: Bad Request
+        content:
+          application/json:
+            schema:
+              $ref: '../../components/schemas/ValidationError.yaml'

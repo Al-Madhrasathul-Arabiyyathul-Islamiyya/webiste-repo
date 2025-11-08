@@ -1,0 +1,41 @@
+openapi: 3.1.1
+info:
+  title: School Website API
+  version: 1.0.0
+  description: API for multilingual school website content management
+  license:
+    name: MIT
+    url: https://opensource.org/licenses/MIT
+  contact:
+    email: admin@arabiyya.edu.mv
+servers:
+  - url: /api/v1
+security:
+  - bearerAuth: []
+tags:
+  - name: Authentication
+    description: User authentication and session management
+  - name: Content
+    description: Content management for news, events, etc.
+  - name: Media
+    description: Media file management
+  - name: Search
+    description: Global search functionality
+  - name: Settings
+    description: Application settings management
+  - name: Users
+    description: User management
+  - name: Roles
+    description: Role management
+  - name: Permissions
+    description: Permission management
+  - name: Role Templates
+    description: Role template management
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+paths:
+  $ref: './paths/index.yaml'

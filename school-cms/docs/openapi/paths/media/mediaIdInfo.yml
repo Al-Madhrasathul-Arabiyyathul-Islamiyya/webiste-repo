@@ -1,0 +1,31 @@
+get:
+  tags: [Media]
+  summary: Get media file information
+  description: |
+    Retrieve detailed information about a media file including metadata,
+    available sizes, and responsive URLs.
+  security:
+    - {}  # Public endpoint
+    - sanctumAuth: []  # Additional metadata for authenticated users
+  parameters:
+    - $ref: '../../components/parameters/common/id.yml'
+  responses:
+    '200':
+      description: Media information retrieved successfully
+      content:
+        application/json:
+          schema:
+            type: object
+            properties:
+              status:
+                type: string
+                example: "success"
+              data:
+                oneOf:
+                  - $ref: '../../components/schemas/public/MediaPublic.yml'
+                  - $ref: '../../components/schemas/admin/MediaAdmin.yml'
+              message:
+                type: string
+                example: "Media information retrieved successfully"
+              meta:
+                type: object

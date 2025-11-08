@@ -1,0 +1,106 @@
+get:
+    summary: List pages
+    operationId: listPages
+    tags:
+      - Content
+    description: List all pages.
+    parameters:
+      - $ref: '../../components/parameters/languageParam.yaml'
+      - $ref: '../../components/parameters/pageParam.yaml'
+      - $ref: '../../components/parameters/perPageParam.yaml'
+      - name: content_type
+        in: query
+        schema:
+          type: string
+          enum: [default, announcement, general, history]
+    responses:
+      '200':
+        description: List of pages
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                status:
+                  type: string
+                  enum: [success]
+                data:
+                  type: array
+                  items:
+                    $ref: '../../components/schemas/Page.yaml'
+                meta:
+                  $ref: '../../components/schemas/Pagination.yaml'
+      '400':
+        description: Bad request
+        content:
+          application/json:
+            schema:
+              $ref: '../../components/schemas/ValidationError.yaml'
+post:
+    summary: Create page
+    operationId: createPage
+    tags:
+      - Content
+    description: Create a new page.
+    security:
+      - bearerAuth: []
+    requestBody:
+      required: true
+      content:
+        application/json:
+          schema:
+            type: object
+            properties:
+              slug:
+                type: string
+              content_type:
+                type: string
+                enum: [default, announcement, general, history]
+              contents:
+                $ref: '../../components/schemas/TranslatedContentItem.yaml'
+              status:
+                type: string
+                enum: [draft, published]
+              keywords:
+                type: array
+                items:
+                  $ref: '../../components/schemas/TranslatedContentItem.yaml'
+              meta:
+                type: object
+                properties:
+                  template:
+                    type: string
+                  og_image:
+                    type: string
+                    format: uri
+                  meta_description:
+                    $ref: '../../components/schemas/TranslatedContentItem.yaml'
+            required:
+              - slug
+              - content_type
+              - contents
+    responses:
+      '201':
+        description: Page created
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                status:
+                  type: string
+                  enum: [success]
+                data:
+                  $ref: '../../components/schemas/Page.yaml'
+      '400':
+        description: Validation error or slug already exists
+        content:
+          application/json:
+            schema:
+              $ref: '../../components/schemas/ValidationError.yaml'
+      '403':
+        description: Forbidden - Insufficient permissions
+        content:
+          application/json:
+            schema:
+              $ref: '../../components/schemas/Error.yaml'

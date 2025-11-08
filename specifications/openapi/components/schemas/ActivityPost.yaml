@@ -1,0 +1,10 @@
+allOf:
+  - $ref: './BaseContentModel.yaml'
+  - type: object
+    properties:
+      activity_id:
+        type: integer
+      titles:
+        $ref: './TranslatedContentItem.yaml'
+      contents:
+        $ref: './TranslatedContentItem.yaml'

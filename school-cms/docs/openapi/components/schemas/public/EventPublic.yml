@@ -1,0 +1,149 @@
+type: object
+description: Event for public consumption (single localized language, optimized for performance)
+required:
+  - id
+  - slug
+  - title
+  - content
+  - short_description
+  - start_date
+  - event_status
+  - featured
+  - published_at
+properties:
+  id:
+    type: integer
+    description: Event ID
+    example: 1
+  slug:
+    type: string
+    description: URL-friendly identifier
+    example: "annual-science-fair-2025"
+  title:
+    type: string
+    description: Event title in requested language
+    example: "އަހަރީ ސައިންސް ފެއާރ ٢٠٢٥"
+  content:
+    type: string
+    description: Event description in requested language
+    example: "އަހަރީ ސައިންސް ފެއާރއަށް ބައިވެރި ވާށެވެ. ދަރިވަރުންގެ ސައިންސް ޕްރޮޖެކްޓް ސޯ..."
+  short_description:
+    type: string
+    description: Event summary in requested language
+    example: "ދަރިވަރުންގެ ސައިންސް ޕްރޮޖެކްޓް ސޯ"
+  start_date:
+    type: string
+    format: date-time
+    description: Event start date and time
+    example: "2025-10-15T09:00:00.000000Z"
+  end_date:
+    type: string
+    format: date-time
+    description: Event end date and time
+    example: "2025-10-15T15:00:00.000000Z"
+  location:
+    type: string
+    description: Event location in requested language
+    example: "މައި ހޯލް"
+  featured:
+    type: boolean
+    description: Whether event is featured
+    example: true
+  is_featured:
+    type: boolean
+    description: Whether event appears in featured carousel
+    example: true
+  featured_image_url:
+    type: string
+    format: uri
+    description: Featured image URL for carousel display
+    example: "https://school.mv/media/5?size=large"
+  view_count:
+    type: integer
+    description: Number of views
+    example: 1540
+  share_count:
+    type: integer
+    description: Number of shares
+    example: 78
+  tags:
+    type: array
+    items:
+      type: string
+    description: Event tags
+    example: ["science", "fair", "education", "students"]
+  event_status:
+    type: string
+    description: Event status display name in requested language
+    example: "ކުރިއަށް އާއްސާ"
+  is_upcoming:
+    type: boolean
+    description: Whether event is upcoming (computed field)
+    example: true
+  is_ongoing:
+    type: boolean
+    description: Whether event is currently ongoing (computed field)
+    example: false
+  days_until:
+    type: integer
+    description: Days until event starts (negative if past)
+    example: 32
+  duration_hours:
+    type: number
+    format: float
+    description: Event duration in hours
+    example: 6.0
+  published_at:
+    type: string
+    format: date-time
+    description: Publication timestamp
+    example: "2025-09-13T10:30:00.000000Z"
+  organizer:
+    type: object
+    description: Event organizer (basic info)
+    properties:
+      name:
+        type: string
+        example: "Event Coordinator"
+      designation:
+        type: string
+        example: "Activities Director"
+  media:
+    type: array
+    items:
+      $ref: './MediaPublic.yml'
+    description: Public media files (thumbnails and optimized versions)
+  cover_image:
+    $ref: './MediaPublic.yml'
+    description: Featured cover image for carousel display
+  registration:
+    type: object
+    description: Event registration information (if applicable)
+    properties:
+      is_registration_open:
+        type: boolean
+        example: true
+      registration_deadline:
+        type: string
+        format: date-time
+        example: "2025-10-10T23:59:59.000000Z"
+      max_participants:
+        type: integer
+        example: 100
+      current_registrations:
+        type: integer
+        example: 45
+  seo_meta:
+    type: object
+    description: SEO metadata for frontend
+    properties:
+      meta_title:
+        type: string
+        example: "އަހަރީ ސައިންސް ފެއާރ ٢٠٢٥ - މަދަރުސާގެ ނަން"
+      meta_description:
+        type: string
+        example: "ދަރިވަރުންގެ ސައިންސް ޕްރޮޖެކްޓް ސޯ"
+      canonical_url:
+        type: string
+        format: uri
+        example: "https://school.mv/events/annual-science-fair-2025"

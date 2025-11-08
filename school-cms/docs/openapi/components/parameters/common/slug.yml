@@ -1,0 +1,8 @@
+name: slug
+in: path
+description: Resource slug (URL-friendly identifier)
+required: true
+schema:
+  type: string
+  pattern: '^[a-z0-9-]+$'
+  example: "sample-news-article"

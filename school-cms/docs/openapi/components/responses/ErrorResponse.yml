@@ -1,0 +1,41 @@
+type: object
+required:
+  - status
+  - message
+  - meta
+properties:
+  status:
+    type: string
+    enum: [error]
+    example: error
+  message:
+    type: string
+    description: Error message
+    example: "Validation failed"
+  errors:
+    type: object
+    additionalProperties:
+      type: array
+      items:
+        type: string
+    description: Validation errors by field
+    example:
+      title.dv: ["The Dhivehi title field is required."]
+      content.dv: ["The Dhivehi content field is required."]
+  error_code:
+    type: string
+    description: Machine-readable error code
+    example: "VALIDATION_FAILED"
+  meta:
+    type: object
+    properties:
+      timestamp:
+        type: string
+        format: date-time
+        example: "2025-09-13T10:30:00.000000Z"
+      version:
+        type: string
+        example: "v1"
+    required:
+      - timestamp
+      - version

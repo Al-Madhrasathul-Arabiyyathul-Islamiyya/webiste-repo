@@ -1,0 +1,7 @@
+name: featured
+in: query
+description: Filter by featured status
+required: false
+schema:
+  type: boolean
+  example: true

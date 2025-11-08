@@ -1,0 +1,134 @@
+type: object
+description: Activity Post for public consumption (single localized language, optimized for performance)
+required:
+  - id
+  - slug
+  - title
+  - content
+  - short_description
+  - activity_id
+  - featured
+  - published_at
+properties:
+  id:
+    type: integer
+    description: Activity post ID
+    example: 8
+  slug:
+    type: string
+    description: URL-friendly identifier
+    example: "weekly-meeting-summary-sept-10"
+  title:
+    type: string
+    description: Post title in requested language
+    example: "ހަފްތާއީ ބައްދަލުވުމުގެ ހުލާސާ"
+  content:
+    type: string
+    description: Post content in requested language
+    example: "މި ހަފްތާގެ ބައްދަލުވުމުގައި އަބަދުވެސް ކުރިއަށް އާންމުކަން..."
+  short_description:
+    type: string
+    description: Post summary in requested language
+    example: "ހަފްތާއީ ރޯބޮޓިކްސް ބައްދަލުވުން"
+  activity_id:
+    type: integer
+    description: Parent activity ID
+    example: 1
+  activity:
+    type: object
+    description: Parent activity basic information
+    properties:
+      id:
+        type: integer
+        example: 1
+      slug:
+        type: string
+        example: "robotics-club"
+      title:
+        type: string
+        example: "ރޯބޮޓިކްސް ކްލަބް"
+      activity_type:
+        type: string
+        example: "ކްލަބް"
+  featured:
+    type: boolean
+    description: Whether post is featured
+    example: false
+  featured_image_url:
+    type: string
+    format: uri
+    description: Featured image URL for display
+    example: "https://school.mv/media/12?size=medium"
+  view_count:
+    type: integer
+    description: Number of views
+    example: 156
+  tags:
+    type: array
+    items:
+      type: string
+    description: Post tags
+    example: ["meeting", "summary", "weekly", "updates"]
+  post_type:
+    type: string
+    description: Post type display name in requested language
+    example: "ބައްދަލުވުން"
+  published_at:
+    type: string
+    format: date-time
+    description: Publication timestamp
+    example: "2025-09-10T14:30:00.000000Z"
+  author:
+    type: object
+    description: Post author (basic info)
+    properties:
+      name:
+        type: string
+        example: "Club President"
+      designation:
+        type: string
+        example: "Student Leader"
+  media:
+    type: array
+    items:
+      $ref: './MediaPublic.yml'
+    description: Public media files (thumbnails and optimized versions)
+  reading_time:
+    type: integer
+    description: Estimated reading time in minutes
+    example: 2
+  related_posts:
+    type: array
+    items:
+      type: object
+      properties:
+        id:
+          type: integer
+        slug:
+          type: string
+        title:
+          type: string
+        published_at:
+          type: string
+          format: date-time
+    description: Related activity posts
+    maxItems: 3
+    example:
+      - id: 7
+        slug: "project-progress-update"
+        title: "ޕްރޮޖެކްޓް ޕްރޮގްރެސް އަޕްޑޭޓް"
+        published_at: "2025-09-03T16:15:00.000000Z"
+  seo_meta:
+    type: object
+    description: SEO metadata for frontend
+    properties:
+      meta_title:
+        type: string
+        example: "ހަފްތާއީ ބައްދަލުވުމުގެ ހުލާސާ - ރޯބޮޓިކްސް ކްލަބް"
+      meta_description:
+        type: string
+        example: "ހަފްތާއީ ރޯބޮޓިކްސް ބައްދަލުވުން"
+      canonical_url:
+        type: string
+        format: uri
+        example: "https://school.mv/activities/robotics-club/posts/weekly-meeting-summary-sept-10"

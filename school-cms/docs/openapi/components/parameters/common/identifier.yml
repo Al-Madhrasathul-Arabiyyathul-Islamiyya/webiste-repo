@@ -1,0 +1,11 @@
+name: identifier
+in: path
+description: Resource identifier (ID or slug)
+required: true
+schema:
+  oneOf:
+    - type: integer
+      minimum: 1
+    - type: string
+      pattern: '^[a-z0-9-]+$'
+  example: "sample-news-article"

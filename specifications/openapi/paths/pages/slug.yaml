@@ -1,0 +1,135 @@
+get:
+    summary: Get page by slug
+    operationId: getPage
+    tags:
+      - Content
+    description: Get a specific page.
+    parameters:
+      - name: slug
+        in: path
+        required: true
+        schema:
+          type: string
+      - $ref: '../../components/parameters/languageParam.yaml'
+    responses:
+      '200':
+        description: Page content
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                status:
+                  type: string
+                  enum: [success]
+                data:
+                  $ref: '../../components/schemas/Page.yaml'
+      '404':
+        description: Page not found
+        content:
+          application/json:
+            schema:
+              $ref: '../../components/schemas/Error.yaml'
+put:
+    summary: Update page
+    operationId: updatePage
+    tags:
+      - Content
+    description: Update a page.
+    security:
+      - bearerAuth: []
+    parameters:
+      - name: slug
+        in: path
+        required: true
+        schema:
+          type: string
+    requestBody:
+      required: true
+      content:
+        application/json:
+          schema:
+            type: object
+            properties:
+              content_type:
+                type: string
+                enum: [default, announcement, general, history]
+              contents:
+                $ref: '../../components/schemas/TranslatedContentItem.yaml'
+              status:
+                type: string
+                enum: [draft, published]
+              keywords:
+                type: array
+                items:
+                  $ref: '../../components/schemas/TranslatedContentItem.yaml'
+              meta:
+                type: object
+                properties:
+                  template:
+                    type: string
+                  og_image:
+                    type: string
+                    format: uri
+                  meta_description:
+                    $ref: '../../components/schemas/TranslatedContentItem.yaml'
+    responses:
+      '200':
+        description: Page updated
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                status:
+                  type: string
+                  enum: [success]
+                data:
+                  $ref: '../../components/schemas/Page.yaml'
+      '400':
+        description: Validation error
+        content:
+          application/json:
+            schema:
+              $ref: '../../components/schemas/ValidationError.yaml'
+      '403':
+        description: Forbidden - Insufficient permissions
+        content:
+          application/json:
+            schema:
+              $ref: '../../components/schemas/Error.yaml'
+      '404':
+        description: Page not found
+        content:
+          application/json:
+            schema:
+              $ref: '../../components/schemas/Error.yaml'
+delete:
+    summary: Delete page
+    operationId: deletePage
+    tags:
+      - Content
+    description: Delete a page.
+    security:
+      - bearerAuth: []
+    parameters:
+      - name: slug
+        in: path
+        required: true
+        schema:
+          type: string
+    responses:
+      '204':
+        description: Page deleted
+      '403':
+        description: Forbidden - Insufficient permissions
+        content:
+          application/json:
+            schema:
+              $ref: '../../components/schemas/Error.yaml'
+      '404':
+        description: Page not found
+        content:
+          application/json:
+            schema:
+              $ref: '../../components/schemas/Error.yaml'

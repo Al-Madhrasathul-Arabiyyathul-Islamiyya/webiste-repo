@@ -1,0 +1,138 @@
+get:
+    summary: Get download details
+    operationId: getDownload
+    tags:
+      - Content
+    description: Get a specific download.
+    parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: integer
+      - $ref: '../../components/parameters/languageParam.yaml'
+    responses:
+      '200':
+        description: Download details
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                status:
+                  type: string
+                  enum: [success]
+                data:
+                  $ref: '../../components/schemas/Download.yaml'
+      '404':
+        description: Download not found
+        content:
+          application/json:
+            schema:
+              $ref: '../../components/schemas/Error.yaml'
+put:
+    summary: Update download
+    operationId: updateDownload
+    tags:
+      - Content
+    description: Update a download.
+    security:
+      - bearerAuth: []
+    parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: integer
+    requestBody:
+      required: true
+      content:
+        application/json:
+          schema:
+            type: object
+            properties:
+              titles:
+                $ref: '../../components/schemas/TranslatedContentItem.yaml'
+              descriptions:
+                $ref: '../../components/schemas/TranslatedContentItem.yaml'
+              file_id:
+                type: integer
+                description: Media ID for the downloadable file
+              thumbnail_id:
+                type: integer
+                description: Media ID for the thumbnail
+              category:
+                type: string
+                enum: [hr, administration, academic]
+              status:
+                type: string
+                enum: [draft, published]
+              keywords:
+                type: array
+                items:
+                  $ref: '../../components/schemas/TranslatedContentItem.yaml'
+              meta:
+                type: object
+                properties:
+                  meta_description:
+                    $ref: '../../components/schemas/TranslatedContentItem.yaml'
+    responses:
+      '200':
+        description: Download updated
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                status:
+                  type: string
+                  enum: [success]
+                data:
+                  $ref: '../../components/schemas/Download.yaml'
+      '400':
+        description: Validation error
+        content:
+          application/json:
+            schema:
+              $ref: '../../components/schemas/ValidationError.yaml'
+      '403':
+        description: Forbidden - Insufficient permissions
+        content:
+          application/json:
+            schema:
+              $ref: '../../components/schemas/Error.yaml'
+      '404':
+        description: Download not found
+        content:
+          application/json:
+            schema:
+              $ref: '../../components/schemas/Error.yaml'
+delete:
+    summary: Delete download
+    operationId: deleteDownload
+    tags:
+      - Content
+    description: Delete a download.
+    security:
+      - bearerAuth: []
+    parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: integer
+    responses:
+      '204':
+        description: Download deleted
+      '403':
+        description: Forbidden - Insufficient permissions
+        content:
+          application/json:
+            schema:
+              $ref: '../../components/schemas/Error.yaml'
+      '404':
+        description: Download not found
+        content:
+          application/json:
+            schema:
+              $ref: '../../components/schemas/Error.yaml'

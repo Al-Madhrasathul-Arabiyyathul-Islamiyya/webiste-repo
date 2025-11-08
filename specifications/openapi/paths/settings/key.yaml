@@ -1,0 +1,130 @@
+get:
+    summary: Get setting by key
+    operationId: getSetting
+    tags:
+      - Settings
+    description: Get a specific setting.
+    parameters:
+      - name: key
+        in: path
+        required: true
+        schema:
+          type: string
+      - $ref: '../../components/parameters/languageParam.yaml'
+    responses:
+      '200':
+        description: Setting value
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                status:
+                  type: string
+                  enum: [success]
+                data:
+                  type: object
+                  properties:
+                    key:
+                      type: string
+                    value:
+                      type: object
+      '404':
+        description: Setting not found
+        content:
+          application/json:
+            schema:
+              $ref: '../../components/schemas/Error.yaml'
+put:
+    summary: Update setting
+    operationId: updateSetting
+    tags:
+      - Settings
+    description: Update a setting.
+    security:
+      - bearerAuth: []
+    parameters:
+      - name: key
+        in: path
+        required: true
+        schema:
+          type: string
+    requestBody:
+      required: true
+      content:
+        application/json:
+          schema:
+            type: object
+            properties:
+              value:
+                oneOf:
+                  - $ref: '../../components/schemas/TranslatedContentItem.yaml'
+                  - type: string
+                  - type: object
+            required:
+              - value
+    responses:
+      '200':
+        description: Setting updated
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                status:
+                  type: string
+                  enum: [success]
+                data:
+                  type: object
+                  properties:
+                    key:
+                      type: string
+                    value:
+                      type: object
+      '400':
+        description: Validation error
+        content:
+          application/json:
+            schema:
+              $ref: '../../components/schemas/ValidationError.yaml'
+      '403':
+        description: Forbidden - Insufficient permissions
+        content:
+          application/json:
+            schema:
+              $ref: '../../components/schemas/Error.yaml'
+      '404':
+        description: Setting not found
+        content:
+          application/json:
+            schema:
+              $ref: '../../components/schemas/Error.yaml'
+delete:
+    summary: Delete setting
+    operationId: deleteSetting
+    tags:
+      - Settings
+    description: Delete a setting.
+    security:
+      - bearerAuth: []
+    parameters:
+      - name: key
+        in: path
+        required: true
+        schema:
+          type: string
+    responses:
+      '204':
+        description: Setting deleted
+      '403':
+        description: Forbidden - Insufficient permissions
+        content:
+          application/json:
+            schema:
+              $ref: '../../components/schemas/Error.yaml'
+      '404':
+        description: Setting not found
+        content:
+          application/json:
+            schema:
+              $ref: '../../components/schemas/Error.yaml'

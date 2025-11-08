@@ -1,0 +1,223 @@
+type: object
+description: Event for admin consumption (multilingual, full management data)
+required:
+  - id
+  - slug
+  - titles
+  - content
+  - short_description
+  - start_date
+  - event_status
+  - status
+  - created_at
+  - updated_at
+properties:
+  id:
+    type: integer
+    description: Event ID
+    example: 1
+  slug:
+    type: string
+    description: URL-friendly identifier
+    example: "annual-science-fair-2025"
+  titles:
+    type: object
+    description: Event titles in all available languages
+    required: []
+    properties:
+      en:
+        type: string
+        example: "Annual Science Fair 2025"
+      dv:
+        type: string
+        example: "އަހަރީ ސައިންސް ފެއާރ ٢٠٢٥"
+      ar:
+        type: string
+        example: "معرض العلوم السنوي ٢٠٢٥"
+  content:
+    type: object
+    description: Event description in all available languages
+    required: []
+    properties:
+      en:
+        type: string
+        example: "Join us for our annual science fair showcase..."
+      dv:
+        type: string
+        example: "އަހަރީ ސައިންސް ފެއާރއަށް ބައިވެރި ވާށެވެ..."
+      ar:
+        type: string
+        example: "انضم إلينا في معرض العلوم السنوي..."
+  short_description:
+    type: object
+    description: Event summary in all available languages
+    required: []
+    properties:
+      en:
+        type: string
+        example: "Showcase of student science projects"
+      dv:
+        type: string
+        example: "ދަރިވަރުންގެ ސައިންސް ޕްރޮޖެކްޓް ސޯ"
+      ar:
+        type: string
+        example: "عرض مشاريع الطلاب العلمية"
+  start_date:
+    type: string
+    format: date-time
+    description: Event start date and time
+    example: "2025-10-15T09:00:00.000000Z"
+  end_date:
+    type: string
+    format: date-time
+    description: Event end date and time
+    example: "2025-10-15T15:00:00.000000Z"
+  location:
+    type: object
+    description: Event location in available languages
+    properties:
+      en:
+        type: string
+        example: "Main Hall"
+      dv:
+        type: string
+        example: "މައި ހޯލް"
+      ar:
+        type: string
+        example: "القاعة الرئيسية"
+  featured:
+    type: boolean
+    description: Whether event is featured
+    example: true
+  is_featured:
+    type: boolean
+    description: Whether event appears in featured carousel
+    example: true
+  status:
+    type: string
+    description: Publication status
+    enum: [draft, published, archived]
+    example: "published"
+  published_at:
+    type: string
+    format: date-time
+    description: Publication timestamp
+    example: "2025-09-13T10:30:00.000000Z"
+  view_count:
+    type: integer
+    description: Number of views
+    example: 1540
+  share_count:
+    type: integer
+    description: Number of shares
+    example: 78
+  tags:
+    type: array
+    items:
+      type: string
+    description: Event tags
+    example: ["science", "fair", "education", "students", "showcase"]
+  event_status:
+    type: object
+    description: Event status (full multilingual object)
+    required: [id, name]
+    properties:
+      id:
+        type: integer
+        example: 1
+      name:
+        type: string
+        description: System identifier
+        example: "upcoming"
+      display_name_en:
+        type: string
+        example: "Upcoming"
+      display_name_dv:
+        type: string
+        example: "ކުރިއަށް އާއްސާ"
+      display_name_ar:
+        type: string
+        example: "قادم"
+  organizer:
+    type: object
+    description: Event organizer information
+    required: [id, name]
+    properties:
+      id:
+        type: integer
+        example: 2
+      name:
+        type: string
+        example: "Event Coordinator"
+      email:
+        type: string
+        format: email
+        example: "events@school.mv"
+      designation:
+        type: string
+        example: "Activities Director"
+  media:
+    type: array
+    items:
+      $ref: './MediaAdmin.yml'
+    description: Attached media files with full metadata
+  cover_image:
+    $ref: './MediaAdmin.yml'
+    description: Featured cover image for carousel display
+  seo_meta:
+    type: object
+    description: Auto-generated SEO metadata
+    properties:
+      meta_title:
+        type: string
+        example: "އަހަރީ ސައިންސް ފެއާރ ٢٠٢٥ - މަދަރުސާގެ ނަން"
+      meta_description:
+        type: string
+        example: "ދަރިވަރުންގެ ސައިންސް ޕްރޮޖެކްޓް ސޯ"
+      keywords:
+        type: array
+        items:
+          type: string
+        example: ["arabiyya", "arabiyyaschool", "event", "science", "fair", "education"]
+      og_image:
+        type: string
+        format: uri
+        example: "https://school.mv/media/5?size=large"
+      canonical_url:
+        type: string
+        format: uri
+        example: "https://school.mv/events/annual-science-fair-2025"
+  analytics:
+    type: object
+    description: Detailed analytics data (admin only)
+    properties:
+      registrations:
+        type: integer
+        description: Number of event registrations
+        example: 45
+      attendance_estimate:
+        type: integer
+        description: Estimated attendance
+        example: 120
+      views:
+        type: object
+        properties:
+          today:
+            type: integer
+            example: 35
+          week:
+            type: integer
+            example: 280
+          total:
+            type: integer
+            example: 1540
+  created_at:
+    type: string
+    format: date-time
+    description: Creation timestamp
+    example: "2025-09-12T09:00:00.000000Z"
+  updated_at:
+    type: string
+    format: date-time
+    description: Last update timestamp
+    example: "2025-09-13T10:30:00.000000Z"

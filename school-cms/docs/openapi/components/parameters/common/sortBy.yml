@@ -1,0 +1,9 @@
+name: sort_by
+in: query
+description: Field to sort by
+required: false
+schema:
+  type: string
+  enum: [published_at, created_at, updated_at, title, view_count]
+  default: published_at
+  example: published_at

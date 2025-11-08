@@ -1,0 +1,10 @@
+type: object
+properties:
+  current_page:
+    type: integer
+  per_page:
+    type: integer
+  total:
+    type: integer
+  last_page:
+    type: integer

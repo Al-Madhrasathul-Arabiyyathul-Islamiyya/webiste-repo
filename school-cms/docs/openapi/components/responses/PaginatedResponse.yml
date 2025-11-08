@@ -1,0 +1,9 @@
+allOf:
+  - $ref: './ApiResponse.yml'
+  - type: object
+    properties:
+      pagination:
+        $ref: '../schemas/common/PaginationMeta.yml'
+      links:
+        $ref: '../schemas/common/PaginationLinks.yml'
+            

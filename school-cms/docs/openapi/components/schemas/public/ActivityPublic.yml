@@ -1,0 +1,110 @@
+type: object
+description: Activity for public consumption (single localized language, optimized for performance)
+required:
+  - id
+  - slug
+  - title
+  - content
+  - short_description
+  - activity_type
+  - featured
+  - published_at
+properties:
+  id:
+    type: integer
+    description: Activity ID
+    example: 1
+  slug:
+    type: string
+    description: URL-friendly identifier
+    example: "robotics-club"
+  title:
+    type: string
+    description: Activity title in requested language
+    example: "ރޯބޮޓިކްސް ކްލަބް"
+  content:
+    type: string
+    description: Activity description in requested language
+    example: "ދަރިވަރުންނަށް ސައިންސް އަދި ޓެކްނޮލޮޖީ ދެރާކުރުމުގެ ކްލަބް..."
+  short_description:
+    type: string
+    description: Activity summary in requested language
+    example: "ރޯބޮޓިކްސް އަދި އޮޓޮމޭޝަން ދެރާ"
+  featured:
+    type: boolean
+    description: Whether activity is featured
+    example: true
+  featured_image_url:
+    type: string
+    format: uri
+    description: Featured image URL for display
+    example: "https://school.mv/media/3?size=medium"
+  view_count:
+    type: integer
+    description: Number of views
+    example: 850
+  tags:
+    type: array
+    items:
+      type: string
+    description: Activity tags
+    example: ["stem", "technology", "robotics", "club"]
+  activity_type:
+    type: string
+    description: Activity type display name in requested language
+    example: "ކްލަބް"
+  published_at:
+    type: string
+    format: date-time
+    description: Publication timestamp
+    example: "2025-09-13T10:30:00.000000Z"
+  posts_count:
+    type: integer
+    description: Number of activity posts
+    example: 12
+  latest_post:
+    type: object
+    description: Most recent activity post (optional)
+    properties:
+      id:
+        type: integer
+        example: 8
+      title:
+        type: string
+        example: "ހަފްތާއީ ބައްދަލުވުމުގެ ހުލާސާ"
+      published_at:
+        type: string
+        format: date-time
+        example: "2025-09-10T14:30:00.000000Z"
+  page:
+    type: object
+    description: Associated page for activity (optional)
+    properties:
+      id:
+        type: integer
+        example: 5
+      slug:
+        type: string
+        example: "robotics-club-info"
+      title:
+        type: string
+        example: "ރޯބޮޓިކްސް ކްލަބް މަޢުލޫމާތު"
+  media:
+    type: array
+    items:
+      $ref: './MediaPublic.yml'
+    description: Public media files (thumbnails and optimized versions)
+  seo_meta:
+    type: object
+    description: SEO metadata for frontend
+    properties:
+      meta_title:
+        type: string
+        example: "ރޯބޮޓިކްސް ކްލަބް - މަދަރުސާގެ ނަން"
+      meta_description:
+        type: string
+        example: "ސައިންސް އަދި ޓެކްނޮލޮޖީ ދެރާ ކްލަބް"
+      canonical_url:
+        type: string
+        format: uri
+        example: "https://school.mv/activities/robotics-club"

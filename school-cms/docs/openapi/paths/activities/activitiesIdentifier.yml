@@ -1,0 +1,171 @@
+get:
+  operationId: getActivity
+  tags: [Activities]
+  summary: Get single activity
+  description: |
+    Retrieve a single activity by ID or slug with multilingual support.
+
+    **Public Response**: Localized content in requested language.
+    **Admin Response**: Full multilingual content with management data.
+  security:
+    - {}  # Public endpoint
+    - sanctumAuth: []  # Admin access
+  parameters:
+    - $ref: '../../components/parameters/common/identifier.yml'
+    - $ref: '../../components/parameters/common/language.yml'
+    - $ref: '../../components/parameters/common/acceptLanguage.yml'
+  responses:
+    '200':
+      description: Activity retrieved successfully
+      content:
+        application/json:
+          schema:
+            allOf:
+              - $ref: '../../components/responses/ApiResponse.yml'
+              - type: object
+                properties:
+                  data:
+                    oneOf:
+                      - $ref: '../../components/schemas/public/ActivityPublic.yml'
+                      - $ref: '../../components/schemas/admin/ActivityAdmin.yml'
+    '404':
+      description: Activity not found
+      content:
+        application/json:
+          schema:
+            $ref: '../../components/responses/ErrorResponse.yml'
+    '400':
+      description: Bad request
+      content:
+        application/json:
+          schema:
+            $ref: '../../components/responses/ErrorResponse.yml'
+
+put:
+  operationId: updateActivity
+  tags: [Activities]
+  summary: Update activity
+  description: |
+    Update an existing activity with multilingual support.
+    Requires admin authentication and appropriate permissions.
+  security:
+    - sanctumAuth: []
+  parameters:
+    - $ref: '../../components/parameters/common/identifier.yml'
+  requestBody:
+    required: true
+    content:
+      application/json:
+        schema:
+          type: object
+          properties:
+            titles:
+              type: object
+              description: Activity titles in available languages
+              properties:
+                en:
+                  type: string
+                  example: "Updated Robotics Club"
+                dv:
+                  type: string
+                  example: "އަޕްޑޭޓް ކުރެވުނު ރޯބޮޓިކްސް ކްލަބް"
+                ar:
+                  type: string
+                  example: "نادي الروبوتات المحدث"
+            content:
+              type: object
+              description: Activity description content
+              properties:
+                en:
+                  type: string
+                  example: "Updated content about robotics..."
+                dv:
+                  type: string
+                  example: "ރޯބޮޓިކްސް އާބެހޭ އަޕްޑޭޓް..."
+                ar:
+                  type: string
+                  example: "محتوى محدث عن الروبوتات..."
+            short_description:
+              type: object
+              description: Brief activity summary
+              properties:
+                en:
+                  type: string
+                  example: "Advanced robotics exploration"
+                dv:
+                  type: string
+                  example: "ރޯބޮޓިކްސް ހާއްސަ ދެރާ"
+                ar:
+                  type: string
+                  example: "استكشاف متقدم للروبوتات"
+            activity_type_id:
+              type: integer
+              description: Activity type (normalized relationship)
+              example: 1
+            featured:
+              type: boolean
+            tags:
+              type: array
+              items:
+                type: string
+              example: ["stem", "technology", "robotics", "advanced"]
+            status:
+              type: string
+              enum: [draft, published, archived]
+  responses:
+    '200':
+      description: Activity updated successfully
+      content:
+        application/json:
+          schema:
+            allOf:
+              - $ref: '../../components/responses/ApiResponse.yml'
+              - type: object
+                properties:
+                  data:
+                    $ref: '../../components/schemas/admin/ActivityAdmin.yml'
+    '404':
+      description: Activity not found
+      content:
+        application/json:
+          schema:
+            $ref: '../../components/responses/ErrorResponse.yml'
+    '422':
+      description: Validation failed
+      content:
+        application/json:
+          schema:
+            $ref: '../../components/responses/ErrorResponse.yml'
+    '403':
+      description: Insufficient permissions
+      content:
+        application/json:
+          schema:
+            $ref: '../../components/responses/ErrorResponse.yml'
+
+delete:
+  operationId: deleteActivity
+  tags: [Activities]
+  summary: Delete activity
+  description: |
+    Delete an activity permanently.
+    Requires admin authentication and appropriate permissions.
+  security:
+    - sanctumAuth: []
+  parameters:
+    - $ref: '../../components/parameters/common/identifier.yml'
+  responses:
+    '204':
+      description: Activity deleted successfully
+    '404':
+      description: Activity not found
+      content:
+        application/json:
+          schema:
+            $ref: '../../components/responses/ErrorResponse.yml'
+    '403':
+      description: Insufficient permissions
+      content:
+        application/json:
+          schema:
+            $ref: '../../components/responses/ErrorResponse.yml'

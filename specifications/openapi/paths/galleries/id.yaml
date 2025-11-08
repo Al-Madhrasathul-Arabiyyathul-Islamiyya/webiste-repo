@@ -1,0 +1,137 @@
+get:
+    summary: Get gallery details
+    operationId: getGallery
+    tags:
+      - Content
+    description: Get a specific gallery.
+    parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: integer
+      - $ref: '../../components/parameters/languageParam.yaml'
+    responses:
+      '200':
+        description: Gallery details
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                status:
+                  type: string
+                  enum: [success]
+                data:
+                  $ref: '../../components/schemas/Gallery.yaml'
+      '404':
+        description: Gallery not found
+        content:
+          application/json:
+            schema:
+              $ref: '../../components/schemas/Error.yaml'
+put:
+    summary: Update gallery
+    operationId: updateGallery
+    tags:
+      - Content
+    description: Update a gallery.
+    security:
+      - bearerAuth: []
+    parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: integer
+    requestBody:
+      required: true
+      content:
+        application/json:
+          schema:
+            type: object
+            properties:
+              titles:
+                $ref: '../../components/schemas/TranslatedContentItem.yaml'
+              descriptions:
+                $ref: '../../components/schemas/TranslatedContentItem.yaml'
+              status:
+                type: string
+                enum: [draft, published]
+              keywords:
+                type: array
+                items:
+                  $ref: '../../components/schemas/TranslatedContentItem.yaml'
+              meta:
+                type: object
+                properties:
+                  og_image:
+                    type: string
+                    format: uri
+                  meta_description:
+                    $ref: '../../components/schemas/TranslatedContentItem.yaml'
+              media:
+                type: array
+                items:
+                  type: integer
+                  description: Media IDs
+    responses:
+      '200':
+        description: Gallery updated
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                status:
+                  type: string
+                  enum: [success]
+                data:
+                  $ref: '../../components/schemas/Gallery.yaml'
+      '400':
+        description: Validation error
+        content:
+          application/json:
+            schema:
+              $ref: '../../components/schemas/ValidationError.yaml'
+      '403':
+        description: Forbidden - Insufficient permissions
+        content:
+          application/json:
+            schema:
+              $ref: '../../components/schemas/Error.yaml'
+      '404':
+        description: Gallery not found
+        content:
+          application/json:
+            schema:
+              $ref: '../../components/schemas/Error.yaml'
+delete:
+    summary: Delete gallery
+    operationId: deleteGallery
+    tags:
+      - Content
+    description: Delete a gallery.
+    security:
+      - bearerAuth: []
+    parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: integer
+    responses:
+      '204':
+        description: Gallery deleted
+      '403':
+        description: Forbidden - Insufficient permissions
+        content:
+          application/json:
+            schema:
+              $ref: '../../components/schemas/Error.yaml'
+      '404':
+        description: Gallery not found
+        content:
+          application/json:
+            schema:
+              $ref: '../../components/schemas/Error.yaml'

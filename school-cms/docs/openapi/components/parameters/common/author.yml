@@ -1,0 +1,7 @@
+name: author
+in: query
+description: Filter by author ID
+required: false
+schema:
+  type: integer
+  example: 5

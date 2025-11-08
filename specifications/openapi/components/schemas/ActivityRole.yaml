@@ -1,0 +1,21 @@
+type: object
+properties:
+  id:
+    type: integer
+  activity_id:
+    type: integer
+  user_id:
+    type: integer
+  role_type:
+    type: string
+    enum: [moderator, editor, author]
+  assigned_at:
+    type: string
+    format: date-time
+  assigned_by:
+    type: integer
+    description: User ID who assigned this role
+  user:
+    $ref: './User.yaml'
+  activity:
+    $ref: './Activity.yaml'

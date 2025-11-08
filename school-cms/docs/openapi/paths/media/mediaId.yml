@@ -1,0 +1,155 @@
+get:
+  tags: [Media]
+  summary: Get optimized media file
+  description: |
+    Retrieve media files with on-the-fly optimization using query parameters.
+    
+    **Features**:
+    - Responsive image generation (thumbnail, medium, large)
+    - Format conversion (JPEG, PNG, WebP)
+    - Quality adjustment for file size optimization
+    - Custom dimensions with smart cropping
+    - CDN-ready URLs with caching headers
+    
+    **Optimization Parameters**:
+    - `size`: Predefined size presets
+    - `width/height`: Custom dimensions
+    - `format`: Output format conversion
+    - `quality`: Compression level
+    - `crop`: Crop anchor point for custom dimensions
+  security:
+    - {}  # Public endpoint
+  parameters:
+    - $ref: '../../components/parameters/common/id.yml'
+    - name: size
+      in: query
+      description: Predefined size preset
+      required: false
+      schema:
+        type: string
+        enum: [thumbnail, small, medium, large, original]
+        example: "medium"
+    - name: width
+      in: query
+      description: Custom width in pixels (requires height for aspect ratio)
+      required: false
+      schema:
+        type: integer
+        minimum: 50
+        maximum: 2048
+        example: 800
+    - name: height
+      in: query
+      description: Custom height in pixels (requires width for aspect ratio)
+      required: false
+      schema:
+        type: integer
+        minimum: 50
+        maximum: 2048
+        example: 600
+    - name: format
+      in: query
+      description: Output image format
+      required: false
+      schema:
+        type: string
+        enum: [jpg, jpeg, png, webp]
+        example: "webp"
+    - name: quality
+      in: query
+      description: Image quality (1-100, higher = better quality/larger file)
+      required: false
+      schema:
+        type: integer
+        minimum: 1
+        maximum: 100
+        default: 85
+        example: 80
+    - name: crop
+      in: query
+      description: Crop anchor point (used with custom width/height)
+      required: false
+      schema:
+        type: string
+        enum: [center, top, bottom, left, right, top-left, top-right, bottom-left, bottom-right]
+        default: "center"
+        example: "center"
+    - name: fit
+      in: query
+      description: How to fit image into dimensions
+      required: false
+      schema:
+        type: string
+        enum: [crop, contain, cover, fill, inside, outside]
+        default: "crop"
+        example: "cover"
+  responses:
+    '200':
+      description: Optimized media file
+      headers:
+        Cache-Control:
+          description: Caching instructions for CDN/browser
+          schema:
+            type: string
+            example: "public, max-age=31536000, immutable"
+        ETag:
+          description: Entity tag for caching
+          schema:
+            type: string
+            example: '"abc123def456"'
+        Content-Type:
+          description: MIME type of the returned file
+          schema:
+            type: string
+            example: "image/webp"
+      content:
+        image/*:
+          schema:
+            type: string
+            format: binary
+            description: Optimized image file
+        application/pdf:
+          schema:
+            type: string
+            format: binary
+            description: PDF document
+    '404':
+      description: Media file not found
+      content:
+        application/json:
+          schema:
+            $ref: '../../components/responses/ErrorResponse.yml'
+    '400':
+      description: Invalid optimization parameters
+      content:
+        application/json:
+          schema:
+            $ref: '../../components/responses/ErrorResponse.yml'
+            example:
+              status: "error"
+              message: "Invalid media parameters"
+              error_code: "INVALID_MEDIA_PARAMS"
+              errors:
+                width: ["Width must be specified when height is provided"]
+                
+delete:
+  tags: [Media]
+  summary: Delete media file
+  description: |
+    Delete a media file and all its generated variants/thumbnails.
+    This action is permanent and cannot be undone.
+  security:
+    - sanctumAuth: []
+  parameters:
+    - $ref: '../../components/parameters/common/id.yml'
+  responses:
+    '204':
+      description: Media file deleted successfully
+    '404':
+      description: Media file not found
+    '403':
+      description: Insufficient permissions to delete media
+      content:
+        application/json:
+          schema:
+            $ref: '../../components/responses/ErrorResponse.yml'

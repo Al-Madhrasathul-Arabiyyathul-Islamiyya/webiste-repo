@@ -1,0 +1,91 @@
+@import 'tailwindcss';
+@import '/vendor/malzariey/filament-lexical-editor/resources/css/index.css';
+
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+@source '../../storage/framework/views/*.php';
+@source '../**/*.blade.php';
+@source '../**/*.js';
+
+@theme {
+    --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
+        'Segoe UI Symbol', 'Noto Color Emoji';
+}
+
+/* RTL Support for Lexical Editor and Content */
+.text-rtl {
+    direction: rtl;
+    text-align: right;
+}
+
+.content-rtl {
+    direction: rtl;
+}
+
+.content-rtl h1,
+.content-rtl h2,
+.content-rtl h3,
+.content-rtl h4,
+.content-rtl h5,
+.content-rtl h6 {
+    text-align: right;
+}
+
+.content-rtl ul,
+.content-rtl ol {
+    padding-right: 2rem;
+    padding-left: 0;
+}
+
+.content-rtl blockquote {
+    border-right: 4px solid #e5e7eb;
+    border-left: none;
+    padding-right: 1rem;
+    padding-left: 0;
+}
+
+/* Dhivehi and Arabic font support */
+.dhivehi-text {
+    font-family: 'MV Waheed', 'Faruma', Arial, sans-serif;
+    direction: rtl;
+    text-align: right;
+}
+
+.arabic-text {
+    font-family: 'Amiri', 'Traditional Arabic', 'Arial Unicode MS', Arial, sans-serif;
+    direction: rtl;
+    text-align: right;
+}
+
+/* Lexical Editor RTL Enhancements */
+.lexical-editor[dir="rtl"] {
+    text-align: right;
+}
+
+.lexical-editor[dir="rtl"] .lexical-toolbar {
+    direction: ltr; /* Keep toolbar LTR for better UX */
+}
+
+/* Improve RTL list rendering */
+.lexical-editor ul[dir="rtl"],
+.lexical-editor ol[dir="rtl"] {
+    padding-right: 20px;
+    padding-left: 0;
+}
+
+.lexical-editor ul[dir="rtl"] li::marker,
+.lexical-editor ol[dir="rtl"] li::marker {
+    unicode-bidi: isolate;
+}
+
+/* Image alignment in RTL context */
+.content-rtl img.align-right {
+    float: left;
+    margin-left: 0;
+    margin-right: 1rem;
+}
+
+.content-rtl img.align-left {
+    float: right;
+    margin-right: 0;
+    margin-left: 1rem;
+}

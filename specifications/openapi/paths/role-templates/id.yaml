@@ -1,0 +1,89 @@
+get:
+    summary: Get a specific role template
+    operationId: getRoleTemplate
+    tags:
+      - Role Templates
+    description: Get a specific role template.
+    security:
+      - bearerAuth: []
+    parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: integer
+    responses:
+      '200':
+        description: Role template details
+        content:
+          application/json:
+            schema:
+              $ref: '../../components/schemas/RoleTemplate.yaml'
+      '404':
+        description: Role template not found
+        content:
+          application/json:
+            schema:
+              $ref: '../../components/schemas/Error.yaml'
+put:
+    summary: Update a role template
+    operationId: updateRoleTemplate
+    tags:
+      - Role Templates
+    description: Update a role template.
+    security:
+      - bearerAuth: []
+    parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: integer
+    requestBody:
+      required: true
+      content:
+        application/json:
+          schema:
+            $ref: '../../components/schemas/RoleTemplate.yaml'
+    responses:
+      '200':
+        description: Role template updated
+        content:
+          application/json:
+            schema:
+              $ref: '../../components/schemas/RoleTemplate.yaml'
+      '400':
+        description: Invalid input
+        content:
+          application/json:
+            schema:
+              $ref: '../../components/schemas/ValidationError.yaml'
+      '404':
+        description: Role template not found
+        content:
+          application/json:
+            schema:
+              $ref: '../../components/schemas/Error.yaml'
+delete:
+    summary: Delete a role template
+    operationId: deleteRoleTemplate
+    tags:
+      - Role Templates
+    description: Delete a role template.
+    security:
+      - bearerAuth: []
+    parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: integer
+    responses:
+      '204':
+        description: Role template deleted
+      '404':
+        description: Role template not found
+        content:
+          application/json:
+            schema:
+              $ref: '../../components/schemas/Error.yaml'

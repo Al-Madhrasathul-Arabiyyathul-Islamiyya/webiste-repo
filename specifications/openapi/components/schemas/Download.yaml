@@ -1,0 +1,17 @@
+allOf:
+  - $ref: './BaseContentModel.yaml'
+  - type: object
+    properties:
+      titles:
+        $ref: './TranslatedContentItem.yaml'
+      descriptions:
+        $ref: './TranslatedContentItem.yaml'
+      file_path:
+        type: string
+        format: uri
+      category:
+        type: string
+        enum: [hr, administration, academic]
+      download_count:
+        type: integer
+        default: 0

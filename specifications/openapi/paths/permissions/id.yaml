@@ -1,0 +1,97 @@
+get:
+    summary: Get a specific permission
+    operationId: getPermission
+    tags:
+      - Permissions
+    description: Get a specific permission.
+    security:
+      - bearerAuth: []
+    parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: integer
+    responses:
+      '200':
+        description: Permission details
+        content:
+          application/json:
+            schema:
+              $ref: '../../components/schemas/Permission.yaml'
+      '404':
+        description: Permission not found
+        content:
+          application/json:
+            schema:
+              $ref: '../../components/schemas/Error.yaml'
+put:
+    summary: Update a permission
+    operationId: updatePermission
+    tags:
+      - Permissions
+    description: Update a permission.
+    security:
+      - bearerAuth: []
+    parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: integer
+    requestBody:
+      required: true
+      content:
+        application/json:
+          schema:
+            type: object
+            properties:
+              name:
+                type: string
+              description:
+                type: string
+              category:
+                type: string
+                enum: [system, content, activity, media]
+    responses:
+      '200':
+        description: Permission updated
+        content:
+          application/json:
+            schema:
+              $ref: '../../components/schemas/Permission.yaml'
+      '400':
+        description: Validation error
+        content:
+          application/json:
+            schema:
+              $ref: '../../components/schemas/ValidationError.yaml'
+      '404':
+        description: Permission not found
+        content:
+          application/json:
+            schema:
+              $ref: '../../components/schemas/Error.yaml'
+delete:
+    summary: Delete a permission
+    operationId: deletePermission
+    tags:
+      - Permissions
+    description: Delete a permission.
+    security:
+      - bearerAuth: []
+    parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: integer
+    responses:
+      '204':
+        description: Permission deleted
+      '404':
+        description: Permission not found
+        content:
+          application/json:
+            schema:
+              $ref: '../../components/schemas/Error.yaml'

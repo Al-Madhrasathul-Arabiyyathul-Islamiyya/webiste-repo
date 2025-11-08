@@ -1,0 +1,39 @@
+post:
+  summary: Exchange Google token for API token
+  operationId: handleGoogleCallback
+  tags:
+    - Authentication
+  description: Exchange a Google token for an API token.
+  requestBody:
+    required: true
+    content:
+      application/json:
+        schema:
+          type: object
+          properties:
+            token:
+              type: string
+  responses:
+    '200':
+      description: Successfully authenticated
+      content:
+        application/json:
+          schema:
+            type: object
+            properties:
+              status:
+                type: string
+                enum: [success]
+              data:
+                type: object
+                properties:
+                  token:
+                    type: string
+                  expires_in:
+                    type: integer
+    '400':
+      description: Bad Request
+      content:
+        application/json:
+          schema:
+            $ref: '../../components/schemas/ValidationError.yaml'

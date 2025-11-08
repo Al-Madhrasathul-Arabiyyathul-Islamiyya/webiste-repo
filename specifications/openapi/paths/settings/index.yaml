@@ -1,0 +1,116 @@
+get:
+    summary: List all settings
+    operationId: getSettings
+    tags:
+      - Settings
+    description: Get all settings.
+    parameters:
+      - $ref: '../../components/parameters/languageParam.yaml'
+      - name: group
+        in: query
+        schema:
+          type: string
+          enum: [school, contact]
+        description: Filter settings by group
+    responses:
+      '200':
+        description: List of settings
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                status:
+                  type: string
+                  enum: [success]
+                data:
+                  type: object
+                  properties:
+                    school:
+                      type: object
+                      properties:
+                        mission:
+                          $ref: '../../components/schemas/TranslatedContentItem.yaml'
+                        vision:
+                          $ref: '../../components/schemas/TranslatedContentItem.yaml'
+                        motto:
+                          $ref: '../../components/schemas/TranslatedContentItem.yaml'
+                    contact:
+                      type: object
+                      properties:
+                        address:
+                          $ref: '../../components/schemas/TranslatedContentItem.yaml'
+                        phone:
+                          type: string
+                        email:
+                          type: string
+                        map_coordinates:
+                          type: object
+                          properties:
+                            lat:
+                              type: number
+                            lng:
+                              type: number
+      '400':
+        description: Bad request
+        content:
+          application/json:
+            schema:
+              $ref: '../../components/schemas/ValidationError.yaml'
+post:
+    summary: Create setting
+    operationId: createSetting
+    tags:
+      - Settings
+    description: Create a new setting.
+    security:
+      - bearerAuth: []
+    requestBody:
+      required: true
+      content:
+        application/json:
+          schema:
+            type: object
+            properties:
+              key:
+                type: string
+                pattern: '^[a-z]+\.[a-z_]+$'
+                example: 'school.mission'
+              value:
+                oneOf:
+                  - $ref: '../../components/schemas/TranslatedContentItem.yaml'
+                  - type: string
+                  - type: object
+            required:
+              - key
+              - value
+    responses:
+      '201':
+        description: Setting created
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                status:
+                  type: string
+                  enum: [success]
+                data:
+                  type: object
+                  properties:
+                    key:
+                      type: string
+                    value:
+                      type: object
+      '400':
+        description: Validation error or key already exists
+        content:
+          application/json:
+            schema:
+              $ref: '../../components/schemas/ValidationError.yaml'
+      '403':
+        description: Forbidden - Insufficient permissions
+        content:
+          application/json:
+            schema:
+              $ref: '../../components/schemas/Error.yaml'

@@ -1,0 +1,19 @@
+allOf:
+  - $ref: './BaseContentModel.yaml'
+  - type: object
+    properties:
+      titles:
+        $ref: './TranslatedContentItem.yaml'
+      contents:
+        $ref: './TranslatedContentItem.yaml'
+      start_datetime:
+        type: string
+        format: date-time
+      end_datetime:
+        type: string
+        format: date-time
+      venue:
+        type: string
+      event_status:
+        type: string
+        enum: [upcoming, ongoing, completed]

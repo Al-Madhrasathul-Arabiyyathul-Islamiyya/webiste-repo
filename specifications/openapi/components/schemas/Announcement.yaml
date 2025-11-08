@@ -1,0 +1,11 @@
+allOf:
+  - $ref: './BaseContentModel.yaml'
+  - type: object
+    properties:
+      titles:
+        $ref: './TranslatedContentItem.yaml'
+      descriptions:
+        $ref: './TranslatedContentItem.yaml'
+      activity_id:
+        type: [integer, 'null']
+        description: Optional - if announcement belongs to an activity

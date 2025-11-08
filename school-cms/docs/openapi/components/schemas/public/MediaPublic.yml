@@ -1,0 +1,33 @@
+type: object
+description: Media file for public consumption
+required:
+  - id
+  - url
+  - type
+  - collection
+properties:
+  id:
+    type: integer
+    example: 1
+  url:
+    type: string
+    format: uri
+    description: Media file URL
+    example: "https://example.com/media/featured-image.jpg"
+  thumbnail_url:
+    type: string
+    format: uri
+    description: Thumbnail URL
+    example: "https://example.com/media/thumbs/featured-image.jpg"
+  type:
+    type: string
+    enum: [image, document, video]
+    example: "image"
+  collection:
+    type: string
+    enum: [featured, gallery, attachments]
+    example: "featured"
+  caption:
+    type: string
+    description: Media caption in requested language
+    example: "Competition announcement poster"

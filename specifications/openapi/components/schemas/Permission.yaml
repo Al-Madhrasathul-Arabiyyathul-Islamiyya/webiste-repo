@@ -1,0 +1,18 @@
+type: object
+properties:
+  id:
+    type: integer
+  name:
+    type: string
+    description: Permission name (e.g., news.create, media_club.manage)
+  description:
+    type: string
+  category:
+    type: string
+    enum: [system, content, activity, media]
+  resource_id:
+    type: [integer, string, 'null']
+    description: If present, this is a resource-specific permission. Can be an integer ID or a string identifier (slug).
+  created_at:
+    type: string
+    format: date-time

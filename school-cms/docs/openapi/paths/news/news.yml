@@ -1,0 +1,183 @@
+get:
+  tags: [News]
+  summary: List news articles
+  description: |
+    Retrieve a paginated list of news articles with flexible multilingual support.
+    
+    **Public Response**: Single localized content based on Accept-Language header or ?language parameter.
+    **Admin Response**: Full multilingual objects for content management.
+  security:
+    - {}  # Public endpoint
+    - sanctumAuth: []  # Admin access
+  parameters:
+    - $ref: '../../components/parameters/common/page.yml'
+    - $ref: '../../components/parameters/common/perPage.yml'
+    - $ref: '../../components/parameters/common/language.yml'
+    - $ref: '../../components/parameters/common/acceptLanguage.yml'
+    - $ref: '../../components/parameters/common/search.yml'
+    - $ref: '../../components/parameters/common/sortBy.yml'
+    - $ref: '../../components/parameters/common/sortDirection.yml'
+    - $ref: '../../components/parameters/common/status.yml'
+    - $ref: '../../components/parameters/common/featured.yml'
+    - $ref: '../../components/parameters/common/tags.yml'
+    - name: category
+      in: query
+      description: Filter by news category slug
+      required: false
+      schema:
+        type: string
+        example: academic
+  responses:
+    '200':
+      description: News articles retrieved successfully
+      content:
+        application/json:
+          schema:
+            type: object
+            properties:
+              status:
+                type: string
+                example: success
+              data:
+                type: array
+                items:
+                  oneOf:
+                    - $ref: '../../components/schemas/public/NewsPublic.yml'
+                    - $ref: '../../components/schemas/admin/NewsAdmin.yml'
+              message:
+                type: string
+                example: "News retrieved successfully"
+              pagination:
+                $ref: '../../components/schemas/common/PaginationMeta.yml'
+              links:
+                $ref: '../../components/schemas/common/PaginationLinks.yml'
+              meta:
+                type: object
+                properties:
+                  timestamp:
+                    type: string
+                    format: date-time
+                  version:
+                    type: string
+                    example: v1
+    '400':
+      description: Bad request (invalid parameters)
+      content:
+        application/json:
+          schema:
+            $ref: '../../components/responses/ErrorResponse.yml'
+            
+post:
+  tags: [News]
+  summary: Create news article
+  description: Create a new news article with flexible multilingual content
+  security:
+    - sanctumAuth: []
+  requestBody:
+    required: true
+    content:
+      application/json:
+        schema:
+          type: object
+          required:
+            - slug
+            - news_category_id
+            - titles
+            - content
+            - short_description
+          properties:
+            slug:
+              type: string
+              pattern: '^[a-z0-9-]+$'
+              maxLength: 255
+              description: URL-friendly identifier (must be unique)
+              example: "robotics-competition-2025"
+            news_category_id:
+              type: integer
+              description: News category ID
+              example: 1
+            titles:
+              type: object
+              description: Article titles (at least one language required)
+              minProperties: 1
+              properties:
+                en:
+                  type: string
+                  maxLength: 255
+                  example: "Robotics Competition 2025"
+                dv:
+                  type: string
+                  maxLength: 255
+                  example: "ރޯބޮޓިކްސް މުބާރާތް ٢٠٢٥"
+                ar:
+                  type: string
+                  maxLength: 255
+                  example: "مسابقة الروبوتات ٢٠٢٥"
+            content:
+              type: object
+              description: Article content (required for same languages as titles)
+              minProperties: 1
+              properties:
+                en:
+                  type: string
+                  example: "Our annual robotics competition details..."
+                dv:
+                  type: string
+                  example: "އަހަރީ ރޯބޮޓިކްސް މުބާރާތުގެ ތަފްސީލު..."
+                ar:
+                  type: string
+                  example: "تفاصيل مسابقة الروبوتات السنوية..."
+            short_description:
+              type: object
+              description: Article summary (required for same languages as titles)
+              minProperties: 1
+              properties:
+                en:
+                  type: string
+                  example: "Annual robotics competition for students"
+                dv:
+                  type: string
+                  example: "ދަރިވަރުންނަށް ރޯބޮޓިކްސް މުބާރާތް"
+                ar:
+                  type: string
+                  example: "مسابقة الروبوتات السنوية للطلاب"
+            featured:
+              type: boolean
+              default: false
+              example: true
+            tags:
+              type: array
+              items:
+                type: string
+              maxItems: 20
+              example: ["robotics", "competition", "stem", "education"]
+            media:
+              type: array
+              items:
+                type: integer
+              description: Array of media IDs to attach
+              example: [1, 2, 3]
+  responses:
+    '201':
+      description: News article created successfully
+      content:
+        application/json:
+          schema:
+            type: object
+            properties:
+              status:
+                type: string
+                example: success
+              data:
+                $ref: '../../components/schemas/admin/NewsAdmin.yml'
+              message:
+                type: string
+                example: "News article created successfully"
+              meta:
+                type: object
+    '422':
+      description: Validation failed
+      content:
+        application/json:
+          schema:
+            $ref: '../../components/responses/ErrorResponse.yml'

@@ -1,0 +1,19 @@
+type: object
+properties:
+  status:
+    type: string
+    enum: [error]
+  error:
+    type: object
+    properties:
+      code:
+        type: string
+        enum: [VALIDATION_ERROR]
+      message:
+        type: string
+      details:
+        type: object
+        additionalProperties:
+          type: array
+          items:
+            type: string

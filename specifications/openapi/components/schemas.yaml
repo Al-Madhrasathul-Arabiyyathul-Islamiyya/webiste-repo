@@ -1,0 +1,47 @@
+schemas:
+  BaseModel:
+    $ref: "./schemas/BaseModel.yaml"
+  BaseContentModel:
+    $ref: "./schemas/BaseContentModel.yaml"
+  TranslatedContentItem:
+    $ref: "./schemas/TranslatedContentItem.yaml"
+  Error:
+    $ref: "./schemas/Error.yaml"
+  ValidationError:
+    $ref: "./schemas/ValidationError.yaml"
+  Pagination:
+    $ref: "./schemas/Pagination.yaml"
+  SearchResult:
+    $ref: "./schemas/SearchResult.yaml"
+  Media:
+    $ref: "./schemas/Media.yaml"
+  MediaUpload:
+    $ref: "./schemas/MediaUpload.yaml"
+  User:
+    $ref: "./schemas/User.yaml"
+  UserDetailed:
+    $ref: "./schemas/UserDetailed.yaml"
+  Role:
+    $ref: "./schemas/Role.yaml"
+  RoleTemplate:
+    $ref: "./schemas/RoleTemplate.yaml"
+  Permission:
+    $ref: "./schemas/Permission.yaml"
+  ActivityRole:
+    $ref: "./schemas/ActivityRole.yaml"
+  Activity:
+    $ref: "./schemas/Activity.yaml"
+  ActivityPost:
+    $ref: "./schemas/ActivityPost.yaml"
+  Announcement:
+    $ref: "./schemas/Announcement.yaml"
+  News:
+    $ref: "./schemas/News.yaml"
+  Event:
+    $ref: "./schemas/Event.yaml"
+  Page:
+    $ref: "./schemas/Page.yaml"
+  Gallery:
+    $ref: "./schemas/Gallery.yaml"
+  Download:
+    $ref: "./schemas/Download.yaml"

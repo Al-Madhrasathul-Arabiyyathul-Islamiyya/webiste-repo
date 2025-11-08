@@ -1,0 +1,41 @@
+type: object
+description: Pagination metadata
+required:
+  - current_page
+  - per_page
+  - total
+  - last_page
+  - from
+  - to
+properties:
+  current_page:
+    type: integer
+    description: Current page number
+    minimum: 1
+    example: 1
+  per_page:
+    type: integer
+    description: Items per page
+    minimum: 1
+    maximum: 50
+    example: 15
+  total:
+    type: integer
+    description: Total number of items
+    minimum: 0
+    example: 150
+  last_page:
+    type: integer
+    description: Last page number
+    minimum: 1
+    example: 10
+  from:
+    type: integer
+    description: First item number on current page
+    minimum: 1
+    example: 1
+  to:
+    type: integer
+    description: Last item number on current page
+    minimum: 1
+    example: 15

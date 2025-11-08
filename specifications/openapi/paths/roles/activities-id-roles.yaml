@@ -1,0 +1,62 @@
+get:
+    summary: List activity-specific roles and assignments
+    operationId: listActivityRoles
+    tags:
+      - Roles
+    description: List all roles for an activity.
+    security:
+      - bearerAuth: []
+    parameters:
+      - name: activityId
+        in: path
+        required: true
+        schema:
+          type: integer
+    responses:
+      '200':
+        description: List of activity roles
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                status:
+                  type: string
+                  enum: [success]
+                data:
+                  type: object
+                  properties:
+                    activity:
+                      $ref: '../../components/schemas/Activity.yaml'
+                    roles:
+                      type: object
+                      properties:
+                        moderators:
+                          type: array
+                          items:
+                            $ref: '../../components/schemas/User.yaml'
+                        editors:
+                          type: array
+                          items:
+                            $ref: '../../components/schemas/User.yaml'
+                        authors:
+                          type: array
+                          items:
+                            $ref: '../../components/schemas/User.yaml'
+                    available_users:
+                      type: array
+                      items:
+                        $ref: '../../components/schemas/User.yaml'
+                      description: Users who can be assigned to this activity
+      '403':
+        description: Forbidden - Insufficient permissions
+        content:
+          application/json:
+            schema:
+              $ref: '../../components/schemas/Error.yaml'
+      '404':
+        description: Activity not found
+        content:
+          application/json:
+            schema:
+              $ref: '../../components/schemas/Error.yaml'

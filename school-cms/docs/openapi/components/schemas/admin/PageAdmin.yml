@@ -1,0 +1,255 @@
+type: object
+description: Page for admin consumption (multilingual, full management data)
+required:
+  - id
+  - slug
+  - titles
+  - content
+  - short_description
+  - page_content_type
+  - status
+  - created_at
+  - updated_at
+properties:
+  id:
+    type: integer
+    description: Page ID
+    example: 1
+  slug:
+    type: string
+    description: URL-friendly identifier
+    example: "about-our-school"
+  titles:
+    type: object
+    description: Page titles in all available languages
+    required: []
+    properties:
+      en:
+        type: string
+        example: "About Our School"
+      dv:
+        type: string
+        example: "އަހަރެމެންގެ މަދަރުސާ އާބެހޭ"
+      ar:
+        type: string
+        example: "حول مدرستنا"
+  content:
+    type: object
+    description: Page content in all available languages
+    required: []
+    properties:
+      en:
+        type: string
+        example: "Our school has been serving the community since 1995..."
+      dv:
+        type: string
+        example: "އަހަރެމެންގެ މަދަރުސާ ١٩٩٥ އިން ފެށިގެން..."
+      ar:
+        type: string
+        example: "تخدم مدرستنا المجتمع منذ عام ١٩٩٥..."
+  short_description:
+    type: object
+    description: Page summary in all available languages
+    required: []
+    properties:
+      en:
+        type: string
+        example: "Learn about our school's history and mission"
+      dv:
+        type: string
+        example: "މަދަރުސާގެ ތާރީހާއި މަޤްސަދު"
+      ar:
+        type: string
+        example: "تعرف على تاريخ مدرستنا ورسالتها"
+  featured:
+    type: boolean
+    description: Whether page is featured
+    example: true
+  in_menu:
+    type: boolean
+    description: Whether page appears in navigation menu
+    example: true
+  menu_order:
+    type: integer
+    description: Order in navigation menu
+    example: 10
+  parent_id:
+    type: integer
+    description: Parent page ID for hierarchical structure
+    example: null
+  status:
+    type: string
+    description: Publication status
+    enum: [draft, published, archived]
+    example: "published"
+  published_at:
+    type: string
+    format: date-time
+    description: Publication timestamp
+    example: "2025-09-13T10:30:00.000000Z"
+  view_count:
+    type: integer
+    description: Number of views
+    example: 2150
+  tags:
+    type: array
+    items:
+      type: string
+    description: Page tags
+    example: ["about", "history", "mission", "institutional"]
+  page_content_type:
+    type: object
+    description: Page content type (full multilingual object)
+    required: [id, name]
+    properties:
+      id:
+        type: integer
+        example: 1
+      name:
+        type: string
+        description: System identifier
+        example: "institutional"
+      display_name_en:
+        type: string
+        example: "Institutional"
+      display_name_dv:
+        type: string
+        example: "އިދާރީ"
+      display_name_ar:
+        type: string
+        example: "مؤسسي"
+  author:
+    type: object
+    description: Page author information
+    required: [id, name]
+    properties:
+      id:
+        type: integer
+        example: 1
+      name:
+        type: string
+        example: "Content Manager"
+      email:
+        type: string
+        format: email
+        example: "content@school.mv"
+      designation:
+        type: string
+        example: "Content Administrator"
+  parent:
+    type: object
+    description: Parent page information (if applicable)
+    properties:
+      id:
+        type: integer
+        example: 2
+      slug:
+        type: string
+        example: "governance"
+      title:
+        type: string
+        example: "School Governance"
+  children:
+    type: array
+    items:
+      type: object
+      properties:
+        id:
+          type: integer
+        slug:
+          type: string
+        title:
+          type: string
+        menu_order:
+          type: integer
+    description: Child pages in hierarchical structure
+    example:
+      - id: 3
+        slug: "school-board"
+        title: "School Board"
+        menu_order: 1
+      - id: 4
+        slug: "administration"
+        title: "Administration"
+        menu_order: 2
+  associated_activity:
+    type: object
+    description: Associated activity (if page is activity overview)
+    properties:
+      id:
+        type: integer
+        example: 1
+      slug:
+        type: string
+        example: "robotics-club"
+      title:
+        type: string
+        example: "Robotics Club"
+      activity_type:
+        type: string
+        example: "club"
+  media:
+    type: array
+    items:
+      $ref: './MediaAdmin.yml'
+    description: Attached media files with full metadata
+  cover_image:
+    $ref: './MediaAdmin.yml'
+    description: Featured cover image for carousel display
+  seo_meta:
+    type: object
+    description: Auto-generated SEO metadata
+    properties:
+      meta_title:
+        type: string
+        example: "އަހަރެމެންގެ މަދަރުސާ އާބެހޭ - މަދަރުސާގެ ނަން"
+      meta_description:
+        type: string
+        example: "މަދަރުސާގެ ތާރީހާއި މަޤްސަދު"
+      keywords:
+        type: array
+        items:
+          type: string
+        example: ["arabiyya", "arabiyyaschool", "page", "about", "history", "mission"]
+      canonical_url:
+        type: string
+        format: uri
+        example: "https://school.mv/pages/about-our-school"
+  analytics:
+    type: object
+    description: Detailed analytics data (admin only)
+    properties:
+      views:
+        type: object
+        properties:
+          today:
+            type: integer
+            example: 45
+          week:
+            type: integer
+            example: 320
+          month:
+            type: integer
+            example: 1280
+          total:
+            type: integer
+            example: 2150
+      bounce_rate:
+        type: number
+        format: float
+        description: Page bounce rate percentage
+        example: 35.5
+      avg_time_on_page:
+        type: integer
+        description: Average time on page in seconds
+        example: 125
+  created_at:
+    type: string
+    format: date-time
+    description: Creation timestamp
+    example: "2025-09-12T09:00:00.000000Z"
+  updated_at:
+    type: string
+    format: date-time
+    description: Last update timestamp
+    example: "2025-09-13T10:30:00.000000Z"

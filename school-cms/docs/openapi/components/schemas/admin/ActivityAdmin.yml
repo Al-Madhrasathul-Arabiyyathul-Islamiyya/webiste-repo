@@ -1,0 +1,177 @@
+type: object
+description: Activity for admin consumption (multilingual, full management data)
+required:
+  - id
+  - slug
+  - titles
+  - content
+  - short_description
+  - activity_type
+  - status
+  - created_at
+  - updated_at
+properties:
+  id:
+    type: integer
+    description: Activity ID
+    example: 1
+  slug:
+    type: string
+    description: URL-friendly identifier
+    example: "robotics-club"
+  titles:
+    type: object
+    description: Activity titles in all available languages
+    required: []
+    properties:
+      en:
+        type: string
+        example: "Robotics Club"
+      dv:
+        type: string
+        example: "ރޯބޮޓިކްސް ކްލަބް"
+      ar:
+        type: string
+        example: "نادي الروبوتات"
+  content:
+    type: object
+    description: Activity description in all available languages
+    required: []
+    properties:
+      en:
+        type: string
+        example: "Science and technology focused club for students..."
+      dv:
+        type: string
+        example: "ދަރިވަރުންނަށް ސައިންސް އަދި ޓެކްނޮލޮޖީ..."
+      ar:
+        type: string
+        example: "نادي يركز على العلوم والتكنولوجيا للطلاب..."
+  short_description:
+    type: object
+    description: Activity summary in all available languages
+    required: []
+    properties:
+      en:
+        type: string
+        example: "Exploring robotics and automation"
+      dv:
+        type: string
+        example: "ރޯބޮޓިކްސް އަދި އޮޓޮމޭޝަން ދެރާ"
+      ar:
+        type: string
+        example: "استكشاف الروبوتات والأتمتة"
+  featured:
+    type: boolean
+    description: Whether activity is featured
+    example: true
+  status:
+    type: string
+    description: Publication status
+    enum: [draft, published, archived]
+    example: "published"
+  published_at:
+    type: string
+    format: date-time
+    description: Publication timestamp
+    example: "2025-09-13T10:30:00.000000Z"
+  view_count:
+    type: integer
+    description: Number of views
+    example: 850
+  tags:
+    type: array
+    items:
+      type: string
+    description: Activity tags
+    example: ["stem", "technology", "robotics", "club"]
+  activity_type:
+    type: object
+    description: Activity type (full multilingual object)
+    required: [id, name]
+    properties:
+      id:
+        type: integer
+        example: 1
+      name:
+        type: string
+        description: System identifier
+        example: "club"
+      display_name_en:
+        type: string
+        example: "Club"
+      display_name_dv:
+        type: string
+        example: "ކްލަބް"
+      display_name_ar:
+        type: string
+        example: "نادي"
+  author:
+    type: object
+    description: Activity manager information
+    required: [id, name]
+    properties:
+      id:
+        type: integer
+        example: 3
+      name:
+        type: string
+        example: "Activity Coordinator"
+      email:
+        type: string
+        format: email
+        example: "coordinator@school.mv"
+      designation:
+        type: string
+        example: "Science Teacher"
+  page:
+    type: object
+    description: Associated page for activity (optional)
+    properties:
+      id:
+        type: integer
+        example: 5
+      slug:
+        type: string
+        example: "robotics-club-info"
+      title:
+        type: string
+        example: "Robotics Club Information"
+  posts_count:
+    type: integer
+    description: Number of activity posts
+    example: 12
+  media:
+    type: array
+    items:
+      $ref: './MediaAdmin.yml'
+    description: Attached media files with full metadata
+  seo_meta:
+    type: object
+    description: Auto-generated SEO metadata
+    properties:
+      meta_title:
+        type: string
+        example: "ރޯބޮޓިކްސް ކްލަބް - މަދަރުސާގެ ނަން"
+      meta_description:
+        type: string
+        example: "ސައިންސް އަދި ޓެކްނޮލޮޖީ ދެރާ ކްލަބް"
+      keywords:
+        type: array
+        items:
+          type: string
+        example: ["arabiyya", "arabiyyaschool", "activity", "robotics", "club", "stem"]
+      canonical_url:
+        type: string
+        format: uri
+        example: "https://school.mv/activities/robotics-club"
+  created_at:
+    type: string
+    format: date-time
+    description: Creation timestamp
+    example: "2025-09-12T09:00:00.000000Z"
+  updated_at:
+    type: string
+    format: date-time
+    description: Last update timestamp
+    example: "2025-09-13T10:30:00.000000Z"

@@ -1,0 +1,214 @@
+
+type: object
+description: News article for admin consumption (multilingual, full management data)
+required:
+  - id
+  - slug
+  - titles
+  - content
+  - short_description
+  - status
+  - published_at
+  - category
+  - author
+  - created_at
+  - updated_at
+properties:
+  id:
+    type: integer
+    description: Article ID
+    example: 1
+  slug:
+    type: string
+    description: URL-friendly identifier
+    example: "robotics-competition-2025"
+  titles:
+    type: object
+    description: Article titles in all available languages
+    required: []
+    properties:
+      en:
+        type: string
+        example: "Robotics Competition 2025"
+      dv:
+        type: string
+        example: "ރޯބޮޓިކްސް މުބާރާތް ٢٠٢٥"
+      ar:
+        type: string
+        example: "مسابقة الروبوتات ٢٠٢٥"
+  content:
+    type: object
+    description: Article content in all available languages
+    required: []
+    properties:
+      en:
+        type: string
+        example: "Our annual robotics competition details..."
+      dv:
+        type: string
+        example: "އަހަރީ ރޯބޮޓިކްސް މުބާރާތުގެ ތަފްސީލު..."
+      ar:
+        type: string
+        example: "تفاصيل مسابقة الروبوتات السنوية..."
+  short_description:
+    type: object
+    description: Article summary in all available languages
+    required: []
+    properties:
+      en:
+        type: string
+        example: "Annual robotics competition for students"
+      dv:
+        type: string
+        example: "ދަރިވަރުންނަށް ރޯބޮޓިކްސް މުބާރާތް"
+      ar:
+        type: string
+        example: "مسابقة الروبوتات السنوية للطلاب"
+  featured:
+    type: boolean
+    description: Whether article is featured
+    example: true
+  status:
+    type: string
+    description: Publication status
+    enum: [draft, published, archived]
+    example: "published"
+  published_at:
+    type: string
+    format: date-time
+    description: Publication timestamp
+    example: "2025-09-13T10:30:00.000000Z"
+  view_count:
+    type: integer
+    description: Number of views
+    example: 1250
+  share_count:
+    type: integer
+    description: Number of shares
+    example: 45
+  tags:
+    type: array
+    items:
+      type: string
+    description: Article tags
+    example: ["robotics", "competition", "stem", "education"]
+  category:
+    type: object
+    description: News category (full multilingual object)
+    required: [id, name]
+    properties:
+      id:
+        type: integer
+        example: 1
+      name:
+        type: string
+        description: System identifier
+        example: "academic"
+      display_name_en:
+        type: string
+        example: "Academic"
+      display_name_dv:
+        type: string
+        example: "ތަޢުލީމީ"
+      display_name_ar:
+        type: string
+        example: "أكاديمي"
+  author:
+    type: object
+    description: Article author information
+    required: [id, name]
+    properties:
+      id:
+        type: integer
+        example: 4
+      name:
+        type: string
+        example: "Content Author"
+      email:
+        type: string
+        format: email
+        example: "author@school.mv"
+      designation:
+        type: string
+        example: "Content Writer"
+  media:
+    type: array
+    items:
+      $ref: './MediaAdmin.yml'
+    description: Attached media files with full metadata
+  seo_meta:
+    type: object
+    description: Auto-generated SEO metadata
+    properties:
+      meta_title:
+        type: string
+        example: "ރޯބޮޓިކްސް މުބާރާތް ٢٠٢٥ - މަދަރުސާގެ ނަން"
+      meta_description:
+        type: string
+        example: "ދަރިވަރުންނަށް ރޯބޮޓިކްސް މުބާރާތް"
+      keywords:
+        type: array
+        items:
+          type: string
+        example: ["arabiyya", "arabiyyaschool", "almadhrasathularabiyyathulislamiyya", "news", "robotics", "competition"]
+      og_title:
+        type: string
+        example: "ރޯބޮޓިކްސް މުބާރާތް ٢٠٢٥"
+      og_description:
+        type: string
+        example: "ދަރިވަރުންނަށް ރޯބޮޓިކްސް މުބާރާތް"
+      og_image:
+        type: string
+        format: uri
+        example: "https://example.com/media/featured-image.jpg?size=large"
+      canonical_url:
+        type: string
+        format: uri
+        example: "https://school.mv/news/robotics-competition-2025"
+  analytics:
+    type: object
+    description: Detailed analytics data (admin only)
+    properties:
+      views:
+        type: object
+        properties:
+          today:
+            type: integer
+            example: 25
+          week:
+            type: integer
+            example: 180
+          month:
+            type: integer
+            example: 750
+          total:
+            type: integer
+            example: 1250
+      shares:
+        type: object
+        properties:
+          total:
+            type: integer
+            example: 45
+          by_platform:
+            type: object
+            properties:
+              facebook:
+                type: integer
+                example: 20
+              twitter:
+                type: integer
+                example: 15
+              telegram:
+                type: integer
+                example: 10
+  created_at:
+    type: string
+    format: date-time
+    description: Creation timestamp
+    example: "2025-09-12T09:00:00.000000Z"
+  updated_at:
+    type: string
+    format: date-time
+    description: Last update timestamp
+    example: "2025-09-13T10:30:00.000000Z"

@@ -1,0 +1,39 @@
+post:
+    summary: Upload a file
+    operationId: uploadMedia
+    tags:
+      - Media
+    description: Upload a new media file.
+    security:
+      - bearerAuth: []
+    requestBody:
+      required: true
+      content:
+        multipart/form-data:
+          schema:
+            $ref: '../../components/schemas/MediaUpload.yaml'
+    responses:
+      '201':
+        description: File uploaded successfully
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                status:
+                  type: string
+                  enum: [success]
+                data:
+                  $ref: '../../components/schemas/Media.yaml'
+      '400':
+        description: Invalid file or metadata
+        content:
+          application/json:
+            schema:
+              $ref: '../../components/schemas/ValidationError.yaml'
+      '413':
+        description: File too large
+        content:
+          application/json:
+            schema:
+              $ref: '../../components/schemas/Error.yaml'

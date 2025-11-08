@@ -1,0 +1,107 @@
+get:
+    summary: List users
+    operationId: listUsers
+    tags:
+      - Users
+    description: List all users.
+    security:
+      - bearerAuth: []
+    parameters:
+      - $ref: '../../components/parameters/pageParam.yaml'
+      - $ref: '../../components/parameters/perPageParam.yaml'
+      - name: status
+        in: query
+        schema:
+          type: string
+          enum: [active, inactive]
+      - name: role
+        in: query
+        schema:
+          type: string
+    responses:
+      '200':
+        description: List of users
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                status:
+                  type: string
+                  enum: [success]
+                data:
+                  type: array
+                  items:
+                    $ref: '../../components/schemas/UserDetailed.yaml'
+                meta:
+                  $ref: '../../components/schemas/Pagination.yaml'
+      '403':
+        description: Forbidden - Insufficient permissions
+        content:
+          application/json:
+            schema:
+              $ref: '../../components/schemas/Error.yaml'
+post:
+    summary: Create user
+    operationId: createUser
+    tags:
+      - Users
+    description: Create a new user.
+    security:
+      - bearerAuth: []
+    requestBody:
+      required: true
+      content:
+        application/json:
+          schema:
+            type: object
+            properties:
+              email:
+                type: string
+                format: email
+              name_dv:
+                type: string
+              name_ar:
+                type: string
+              name_en:
+                type: string
+              designation_dv:
+                type: string
+              designation_ar:
+                type: string
+              designation_en:
+                type: string
+              roles:
+                type: array
+                items:
+                  type: integer
+                  description: Role IDs
+            required:
+              - email
+              - name_dv
+              - roles
+    responses:
+      '201':
+        description: User created
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                status:
+                  type: string
+                  enum: [success]
+                data:
+                  $ref: '../../components/schemas/UserDetailed.yaml'
+      '400':
+        description: Validation error or email already exists
+        content:
+          application/json:
+            schema:
+              $ref: '../../components/schemas/ValidationError.yaml'
+      '403':
+        description: Forbidden - Insufficient permissions
+        content:
+          application/json:
+            schema:
+              $ref: '../../components/schemas/Error.yaml'

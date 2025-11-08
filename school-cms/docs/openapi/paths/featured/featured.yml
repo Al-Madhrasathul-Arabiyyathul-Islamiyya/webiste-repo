@@ -1,0 +1,111 @@
+get:
+  operationId: getFeaturedContent
+  tags: [Featured]
+  summary: Get featured content
+  description: |
+    Retrieve featured content across all resource types for homepage display.
+    Returns latest 5 featured items from News, Events, and Pages with cover images.
+
+    **Carousel Ready**: All items include getFeaturedImageUrl() for display.
+    **Multilingual**: Content localized based on Accept-Language header or ?language parameter.
+  security:
+    - {}  # Public endpoint
+  parameters:
+    - $ref: '../../components/parameters/common/language.yml'
+    - $ref: '../../components/parameters/common/acceptLanguage.yml'
+    - name: limit
+      in: query
+      description: Maximum number of featured items to return
+      required: false
+      schema:
+        type: integer
+        minimum: 1
+        maximum: 20
+        default: 5
+        example: 5
+    - name: types
+      in: query
+      description: Comma-separated list of content types to include
+      required: false
+      schema:
+        type: string
+        example: "news,events,pages"
+    - name: exclude_expired
+      in: query
+      description: Exclude expired events from results
+      required: false
+      schema:
+        type: boolean
+        default: true
+        example: true
+  responses:
+    '200':
+      description: Featured content retrieved successfully
+      content:
+        application/json:
+          schema:
+            allOf:
+              - $ref: '../../components/responses/ApiResponse.yml'
+              - type: object
+                properties:
+                  data:
+                    type: array
+                    items:
+                      oneOf:
+                        - allOf:
+                          - $ref: '../../components/schemas/public/NewsPublic.yml'
+                          - type: object
+                            properties:
+                              content_type:
+                                type: string
+                                enum: [news]
+                                example: "news"
+                        - allOf:
+                          - $ref: '../../components/schemas/public/EventPublic.yml'
+                          - type: object
+                            properties:
+                              content_type:
+                                type: string
+                                enum: [event]
+                                example: "event"
+                        - allOf:
+                          - $ref: '../../components/schemas/public/PagePublic.yml'
+                          - type: object
+                            properties:
+                              content_type:
+                                type: string
+                                enum: [page]
+                                example: "page"
+                    description: Mixed array of featured content items with type identification
+                  meta:
+                    type: object
+                    properties:
+                      total_items:
+                        type: integer
+                        description: Total number of featured items returned
+                        example: 5
+                      content_type_counts:
+                        type: object
+                        properties:
+                          news:
+                            type: integer
+                            example: 2
+                          events:
+                            type: integer
+                            example: 2
+                          pages:
+                            type: integer
+                            example: 1
+                      timestamp:
+                        type: string
+                        format: date-time
+                        example: "2025-09-13T10:30:00.000000Z"
+                      version:
+                        type: string
+                        example: "v1"
+    '400':
+      description: Bad request - invalid parameters
+      content:
+        application/json:
+          schema:
+            $ref: '../../components/responses/ErrorResponse.yml'

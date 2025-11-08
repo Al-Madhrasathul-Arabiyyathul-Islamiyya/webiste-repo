@@ -1,0 +1,98 @@
+get:
+    summary: Get a specific global role
+    operationId: getRole
+    tags:
+      - Roles
+    description: Get a specific global role.
+    security:
+      - bearerAuth: []
+    parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: integer
+    responses:
+      '200':
+        description: Role details
+        content:
+          application/json:
+            schema:
+              $ref: '../../components/schemas/Role.yaml'
+      '404':
+        description: Role not found
+        content:
+          application/json:
+            schema:
+              $ref: '../../components/schemas/Error.yaml'
+put:
+    summary: Update a global role
+    operationId: updateRole
+    tags:
+      - Roles
+    description: Update a global role.
+    security:
+      - bearerAuth: []
+    parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: integer
+    requestBody:
+      required: true
+      content:
+        application/json:
+          schema:
+            type: object
+            properties:
+              name:
+                type: string
+              description:
+                type: string
+              permissions:
+                type: array
+                items:
+                  type: string
+    responses:
+      '200':
+        description: Role updated
+        content:
+          application/json:
+            schema:
+              $ref: '../../components/schemas/Role.yaml'
+      '400':
+        description: Validation error
+        content:
+          application/json:
+            schema:
+              $ref: '../../components/schemas/ValidationError.yaml'
+      '404':
+        description: Role not found
+        content:
+          application/json:
+            schema:
+              $ref: '../../components/schemas/Error.yaml'
+delete:
+    summary: Delete a global role
+    operationId: deleteRole
+    tags:
+      - Roles
+    description: Delete a global role.
+    security:
+      - bearerAuth: []
+    parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: integer
+    responses:
+      '204':
+        description: Role deleted
+      '404':
+        description: Role not found
+        content:
+          application/json:
+            schema:
+              $ref: '../../components/schemas/Error.yaml'

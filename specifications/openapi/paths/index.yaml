@@ -1,0 +1,70 @@
+/auth/google/callback:
+  $ref: './auth/google-callback.yaml'
+/csrf-cookie:
+  $ref: './csrf-cookie.yaml'
+/news:
+  $ref: './news/index.yaml'
+/news/{id}:
+  $ref: './news/id.yaml'
+/activities:
+  $ref: './activities/index.yaml'
+/activities/{id}:
+  $ref: './activities/id.yaml'
+/activities/{id}/posts:
+  $ref: './activities/id-posts.yaml'
+/activities/{activityId}/posts/{postId}:
+  $ref: './activities/id-posts-id.yaml'
+/galleries:
+  $ref: './galleries/index.yaml'
+/galleries/{id}:
+  $ref: './galleries/id.yaml'
+/downloads:
+  $ref: './downloads/index.yaml'
+/downloads/{id}:
+  $ref: './downloads/id.yaml'
+/downloads/{id}/download:
+  $ref: './downloads/id-download.yaml'
+/events:
+  $ref: './events/index.yaml'
+/events/{id}:
+  $ref: './events/id.yaml'
+/pages:
+  $ref: './pages/index.yaml'
+/pages/{slug}:
+  $ref: './pages/slug.yaml'
+/media/upload:
+  $ref: './media/upload.yaml'
+/media:
+  $ref: './media/index.yaml'
+/media/{id}:
+  $ref: './media/id.yaml'
+/permissions:
+  $ref: './permissions/index.yaml'
+/permissions/{id}:
+  $ref: './permissions/id.yaml'
+/role-templates:
+  $ref: './role-templates/index.yaml'
+/role-templates/{id}:
+  $ref: './role-templates/id.yaml'
+/roles:
+  $ref: './roles/index.yaml'
+/roles/{id}:
+  $ref: './roles/id.yaml'
+/activities/{activityId}/roles:
+  $ref: './roles/activities-id-roles.yaml'
+/activities/{activityId}/roles/{userId}:
+  $ref: './roles/activities-id-roles-id.yaml'
+/search:
+  $ref: './search/index.yaml'
+/settings:
+  $ref: './settings/index.yaml'
+/settings/{key}:
+  $ref: './settings/key.yaml'
+/users:
+  $ref: './users/index.yaml'
+/users/{id}:
+  $ref: './users/id.yaml'
+/users/{id}/roles:
+  $ref: './users/id-roles.yaml'
+/me:
+  $ref: './users/me.yaml'

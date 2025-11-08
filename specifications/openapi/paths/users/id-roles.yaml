@@ -1,0 +1,44 @@
+post:
+    summary: Assign a global role to a user
+    operationId: assignRoleToUser
+    tags:
+      - Users
+    description: Assign a global role to a user.
+    security:
+      - bearerAuth: []
+    parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: integer
+    requestBody:
+      required: true
+      content:
+        application/json:
+          schema:
+            type: object
+            properties:
+              role_id:
+                type: integer
+            required:
+              - role_id
+    responses:
+      '201':
+        description: Role assigned
+        content:
+          application/json:
+            schema:
+              $ref: '../../components/schemas/UserDetailed.yaml'
+      '400':
+        description: Validation error
+        content:
+          application/json:
+            schema:
+              $ref: '../../components/schemas/ValidationError.yaml'
+      '404':
+        description: User or role not found
+        content:
+          application/json:
+            schema:
+              $ref: '../../components/schemas/Error.yaml'

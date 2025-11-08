@@ -1,0 +1,108 @@
+type: object
+description: News article for public consumption (single language, localized)
+required:
+  - id
+  - slug
+  - title
+  - content
+  - short_description
+  - status
+  - published_at
+  - category
+  - author
+  - created_at
+  - updated_at
+properties:
+  id:
+    type: integer
+    description: Article ID
+    example: 1
+  slug:
+    type: string
+    description: URL-friendly identifier
+    example: "robotics-competition-2025"
+  title:
+    type: string
+    description: Article title in requested language
+    example: "ރޯބޮޓިކްސް މުބާރާތް ٢٠٢٥"
+  content:
+    type: string
+    description: Article content in requested language
+    example: "އަހަރީ ރޯބޮޓިކްސް މުބާރާތުގެ ތަފްސީލު..."
+  short_description:
+    type: string
+    description: Article summary in requested language
+    example: "ދަރިވަރުންނަށް ރޯބޮޓިކްސް މުބާރާތް"
+  featured:
+    type: boolean
+    description: Whether article is featured
+    example: true
+  status:
+    type: string
+    description: Publication status (only 'published' for public API)
+    enum: [published]
+    example: "published"
+  published_at:
+    type: string
+    format: date-time
+    description: Publication timestamp
+    example: "2025-09-13T10:30:00.000000Z"
+  view_count:
+    type: integer
+    description: Number of views
+    example: 1250
+  share_count:
+    type: integer
+    description: Number of shares
+    example: 45
+  tags:
+    type: array
+    items:
+      type: string
+    description: Article tags
+    example: ["robotics", "competition", "stem", "education"]
+  category:
+    type: object
+    description: News category (localized display name)
+    required: [id, name, display_name]
+    properties:
+      id:
+        type: integer
+        example: 1
+      name:
+        type: string
+        example: "academic"
+      display_name:
+        type: string
+        description: Category name in requested language
+        example: "ތަޢުލީމީ"
+  author:
+    type: object
+    description: Article author information
+    required: [id, name]
+    properties:
+      id:
+        type: integer
+        example: 4
+      name:
+        type: string
+        example: "Content Author"
+      designation:
+        type: string
+        example: "Content Writer"
+  media:
+    type: array
+    items:
+      $ref: './MediaPublic.yml'
+    description: Attached media files
+  created_at:
+    type: string
+    format: date-time
+    description: Creation timestamp
+    example: "2025-09-12T09:00:00.000000Z"
+  updated_at:
+    type: string
+    format: date-time
+    description: Last update timestamp
+    example: "2025-09-13T10:30:00.000000Z"
+          

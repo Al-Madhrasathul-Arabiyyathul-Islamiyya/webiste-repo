@@ -1,0 +1,193 @@
+type: object
+description: Page for public consumption (single localized language, optimized for performance)
+required:
+  - id
+  - slug
+  - title
+  - content
+  - short_description
+  - page_content_type
+  - featured
+  - published_at
+properties:
+  id:
+    type: integer
+    description: Page ID
+    example: 1
+  slug:
+    type: string
+    description: URL-friendly identifier
+    example: "about-our-school"
+  title:
+    type: string
+    description: Page title in requested language
+    example: "އަހަރެމެންގެ މަދަރުސާ އާބެހޭ"
+  content:
+    type: string
+    description: Page content in requested language
+    example: "އަހަރެމެންގެ މަދަރުސާ ١٩٩٥ އިން ފެށިގެން އާދަޔާ ރައްކާތެރި ކަމުގެ ޚިދުމަތް..."
+  short_description:
+    type: string
+    description: Page summary in requested language
+    example: "މަދަރުސާގެ ތާރީހާއި މަޤްސަދު"
+  featured:
+    type: boolean
+    description: Whether page is featured
+    example: true
+  featured_image_url:
+    type: string
+    format: uri
+    description: Featured image URL for carousel display
+    example: "https://school.mv/media/2?size=large"
+  in_menu:
+    type: boolean
+    description: Whether page appears in navigation menu
+    example: true
+  menu_order:
+    type: integer
+    description: Order in navigation menu
+    example: 10
+  view_count:
+    type: integer
+    description: Number of views
+    example: 2150
+  tags:
+    type: array
+    items:
+      type: string
+    description: Page tags
+    example: ["about", "history", "mission", "institutional"]
+  page_content_type:
+    type: string
+    description: Page content type display name in requested language
+    example: "އިދާރީ"
+  published_at:
+    type: string
+    format: date-time
+    description: Publication timestamp
+    example: "2025-09-13T10:30:00.000000Z"
+  parent:
+    type: object
+    description: Parent page information (if applicable)
+    properties:
+      id:
+        type: integer
+        example: 2
+      slug:
+        type: string
+        example: "governance"
+      title:
+        type: string
+        example: "މަދަރުސާ ހިންގުން"
+  children:
+    type: array
+    items:
+      type: object
+      properties:
+        id:
+          type: integer
+        slug:
+          type: string
+        title:
+          type: string
+        menu_order:
+          type: integer
+    description: Child pages in hierarchical structure
+    example:
+      - id: 3
+        slug: "school-board"
+        title: "މަދަރުސާ ބޯޑް"
+        menu_order: 1
+      - id: 4
+        slug: "administration"
+        title: "އިދާރާ"
+        menu_order: 2
+  breadcrumb:
+    type: array
+    items:
+      type: object
+      properties:
+        id:
+          type: integer
+        slug:
+          type: string
+        title:
+          type: string
+    description: Breadcrumb navigation path
+    example:
+      - id: 1
+        slug: "home"
+        title: "ހޯމް"
+      - id: 2
+        slug: "governance"
+        title: "މަދަރުސާ ހިންގުން"
+  associated_activity:
+    type: object
+    description: Associated activity (if page is activity overview)
+    properties:
+      id:
+        type: integer
+        example: 1
+      slug:
+        type: string
+        example: "robotics-club"
+      title:
+        type: string
+        example: "ރޯބޮޓިކްސް ކްލަބް"
+      activity_type:
+        type: string
+        example: "ކްލަބް"
+      posts_count:
+        type: integer
+        example: 12
+  media:
+    type: array
+    items:
+      $ref: './MediaPublic.yml'
+    description: Public media files (thumbnails and optimized versions)
+  cover_image:
+    $ref: './MediaPublic.yml'
+    description: Featured cover image for carousel display
+  last_updated:
+    type: string
+    format: date-time
+    description: Last content update timestamp
+    example: "2025-09-13T10:30:00.000000Z"
+  reading_time:
+    type: integer
+    description: Estimated reading time in minutes
+    example: 3
+  related_pages:
+    type: array
+    items:
+      type: object
+      properties:
+        id:
+          type: integer
+        slug:
+          type: string
+        title:
+          type: string
+        short_description:
+          type: string
+    description: Related pages based on content and tags
+    maxItems: 3
+    example:
+      - id: 5
+        slug: "school-history"
+        title: "މަދަރުސާގެ ތާރީހް"
+        short_description: "މަދަރުސާ ގާއިމް ކުރި ތާރީހް"
+  seo_meta:
+    type: object
+    description: SEO metadata for frontend
+    properties:
+      meta_title:
+        type: string
+        example: "އަހަރެމެންގެ މަދަރުސާ އާބެހޭ - މަދަރުސާގެ ނަން"
+      meta_description:
+        type: string
+        example: "މަދަރުސާގެ ތާރީހާއި މަޤްސަދު"
+      canonical_url:
+        type: string
+        format: uri
+        example: "https://school.mv/pages/about-our-school"

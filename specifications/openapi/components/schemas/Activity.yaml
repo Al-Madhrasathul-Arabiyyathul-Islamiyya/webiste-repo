@@ -1,0 +1,22 @@
+allOf:
+  - $ref: './BaseContentModel.yaml'
+  - type: object
+    properties:
+      type:
+        type: string
+        enum: [club, uniform_body]
+      titles:
+        $ref: './TranslatedContentItem.yaml'
+      descriptions:
+        $ref: './TranslatedContentItem.yaml'
+      activity_status:
+        type: string
+        enum: [active, inactive]
+      announcements:
+        type: array
+        items:
+          $ref: './Announcement.yaml'
+      news:
+        type: array
+        items:
+          $ref: './News.yaml'

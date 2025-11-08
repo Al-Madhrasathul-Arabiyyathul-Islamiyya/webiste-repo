@@ -1,0 +1,227 @@
+type: object
+description: Activity Post for admin consumption (multilingual, full management data)
+required:
+  - id
+  - slug
+  - titles
+  - content
+  - short_description
+  - activity_id
+  - post_type
+  - status
+  - created_at
+  - updated_at
+properties:
+  id:
+    type: integer
+    description: Activity post ID
+    example: 8
+  slug:
+    type: string
+    description: URL-friendly identifier
+    example: "weekly-meeting-summary-sept-10"
+  titles:
+    type: object
+    description: Post titles in all available languages
+    required: []
+    properties:
+      en:
+        type: string
+        example: "Weekly Meeting Summary - September 10"
+      dv:
+        type: string
+        example: "ހަފްތާއީ ބައްދަލުވުމުގެ ހުލާސާ - ސެޕްޓެމްބަރ ١٠"
+      ar:
+        type: string
+        example: "ملخص الاجتماع الأسبوعي - ١٠ سبتمبر"
+  content:
+    type: object
+    description: Post content in all available languages
+    required: []
+    properties:
+      en:
+        type: string
+        example: "This week's robotics club meeting covered upcoming projects..."
+      dv:
+        type: string
+        example: "މި ހަފްތާގެ ރޯބޮޓިކްސް ކްލަބް ބައްދަލުވުން..."
+      ar:
+        type: string
+        example: "اجتماع نادي الروبوتات هذا الأسبوع..."
+  short_description:
+    type: object
+    description: Post summary in all available languages
+    required: []
+    properties:
+      en:
+        type: string
+        example: "Weekly robotics club meeting updates"
+      dv:
+        type: string
+        example: "ހަފްތާއީ ރޯބޮޓިކްސް ބައްދަލުވުން"
+      ar:
+        type: string
+        example: "تحديثات اجتماع نادي الروبوتات الأسبوعي"
+  activity_id:
+    type: integer
+    description: Parent activity ID
+    example: 1
+  activity:
+    type: object
+    description: Parent activity information
+    required: [id, slug, titles]
+    properties:
+      id:
+        type: integer
+        example: 1
+      slug:
+        type: string
+        example: "robotics-club"
+      titles:
+        type: object
+        properties:
+          en:
+            type: string
+            example: "Robotics Club"
+          dv:
+            type: string
+            example: "ރޯބޮޓިކްސް ކްލަބް"
+          ar:
+            type: string
+            example: "نادي الروبوتات"
+      activity_type:
+        type: object
+        properties:
+          name:
+            type: string
+            example: "club"
+          display_name_en:
+            type: string
+            example: "Club"
+  featured:
+    type: boolean
+    description: Whether post is featured
+    example: false
+  status:
+    type: string
+    description: Publication status
+    enum: [draft, published, archived]
+    example: "published"
+  published_at:
+    type: string
+    format: date-time
+    description: Publication timestamp
+    example: "2025-09-10T14:30:00.000000Z"
+  view_count:
+    type: integer
+    description: Number of views
+    example: 156
+  tags:
+    type: array
+    items:
+      type: string
+    description: Post tags
+    example: ["meeting", "summary", "weekly", "updates", "robotics"]
+  post_type:
+    type: object
+    description: Post type (full multilingual object)
+    required: [id, name]
+    properties:
+      id:
+        type: integer
+        example: 1
+      name:
+        type: string
+        description: System identifier
+        example: "meeting"
+      display_name_en:
+        type: string
+        example: "Meeting"
+      display_name_dv:
+        type: string
+        example: "ބައްދަލުވުން"
+      display_name_ar:
+        type: string
+        example: "اجتماع"
+  author:
+    type: object
+    description: Post author information
+    required: [id, name]
+    properties:
+      id:
+        type: integer
+        example: 15
+      name:
+        type: string
+        example: "Club President"
+      email:
+        type: string
+        format: email
+        example: "president@robotics.school.mv"
+      designation:
+        type: string
+        example: "Student Leader"
+      role_in_activity:
+        type: string
+        example: "President"
+  media:
+    type: array
+    items:
+      $ref: './MediaAdmin.yml'
+    description: Attached media files with full metadata
+  seo_meta:
+    type: object
+    description: Auto-generated SEO metadata
+    properties:
+      meta_title:
+        type: string
+        example: "ހަފްތާއީ ބައްދަލުވުމުގެ ހުލާސާ - ރޯބޮޓިކްސް ކްލަބް"
+      meta_description:
+        type: string
+        example: "ހަފްތާއީ ރޯބޮޓިކްސް ބައްދަލުވުން"
+      keywords:
+        type: array
+        items:
+          type: string
+        example: ["arabiyya", "arabiyyaschool", "activity", "robotics", "club", "meeting", "summary"]
+      canonical_url:
+        type: string
+        format: uri
+        example: "https://school.mv/activities/robotics-club/posts/weekly-meeting-summary-sept-10"
+  analytics:
+    type: object
+    description: Detailed analytics data (admin only)
+    properties:
+      views:
+        type: object
+        properties:
+          today:
+            type: integer
+            example: 12
+          week:
+            type: integer
+            example: 89
+          total:
+            type: integer
+            example: 156
+      engagement:
+        type: object
+        properties:
+          avg_time_on_page:
+            type: integer
+            description: Average time on page in seconds
+            example: 95
+          bounce_rate:
+            type: number
+            format: float
+            example: 25.5
+  created_at:
+    type: string
+    format: date-time
+    description: Creation timestamp
+    example: "2025-09-10T14:00:00.000000Z"
+  updated_at:
+    type: string
+    format: date-time
+    description: Last update timestamp
+    example: "2025-09-10T14:30:00.000000Z"

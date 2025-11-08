@@ -1,0 +1,176 @@
+get:
+  operationId: listEvents
+  tags: [Events]
+  summary: List events
+  description: |
+    Retrieve a paginated list of events with flexible multilingual support.
+
+    **Public Response**: Single localized content based on Accept-Language header or ?language parameter.
+    **Admin Response**: Full multilingual objects for content management.
+  security:
+    - {}  # Public endpoint
+    - sanctumAuth: []  # Admin access
+  parameters:
+    - $ref: '../../components/parameters/common/page.yml'
+    - $ref: '../../components/parameters/common/perPage.yml'
+    - $ref: '../../components/parameters/common/language.yml'
+    - $ref: '../../components/parameters/common/acceptLanguage.yml'
+    - $ref: '../../components/parameters/common/search.yml'
+    - $ref: '../../components/parameters/common/sortBy.yml'
+    - $ref: '../../components/parameters/common/sortDirection.yml'
+    - $ref: '../../components/parameters/common/status.yml'
+    - $ref: '../../components/parameters/common/featured.yml'
+    - $ref: '../../components/parameters/common/tags.yml'
+    - $ref: '../../components/parameters/common/dateFrom.yml'
+    - $ref: '../../components/parameters/common/dateTo.yml'
+    - name: event_status
+      in: query
+      description: Filter by event status
+      required: false
+      schema:
+        type: string
+        enum: [upcoming, ongoing, completed, cancelled]
+        example: "upcoming"
+  responses:
+    '200':
+      description: Events retrieved successfully
+      content:
+        application/json:
+          schema:
+            allOf:
+              - $ref: '../../components/responses/PaginatedResponse.yml'
+              - type: object
+                properties:
+                  data:
+                    type: array
+                    items:
+                      oneOf:
+                        - $ref: '../../components/schemas/public/EventPublic.yml'
+                        - $ref: '../../components/schemas/admin/EventAdmin.yml'
+    '400':
+      description: Bad request - invalid parameters
+      content:
+        application/json:
+          schema:
+            $ref: '../../components/responses/ErrorResponse.yml'
+
+post:
+  operationId: createEvent
+  tags: [Events]
+  summary: Create event
+  description: |
+    Create a new event with multilingual support.
+    Requires admin authentication.
+  security:
+    - sanctumAuth: []
+  requestBody:
+    required: true
+    content:
+      application/json:
+        schema:
+          type: object
+          required: [titles, content, start_date]
+          properties:
+            titles:
+              type: object
+              description: Event titles in available languages
+              properties:
+                en:
+                  type: string
+                  example: "Annual Science Fair 2025"
+                dv:
+                  type: string
+                  example: "އަހަރީ ސައިންސް ފެއާރ ٢٠٢٥"
+                ar:
+                  type: string
+                  example: "معرض العلوم السنوي ٢٠٢٥"
+            content:
+              type: object
+              description: Event description content
+              properties:
+                en:
+                  type: string
+                  example: "Join us for our annual science fair..."
+                dv:
+                  type: string
+                  example: "އަހަރީ ސައިންސް ފެއާރއަށް ބައިވެރި ވާށެވެ..."
+                ar:
+                  type: string
+                  example: "انضم إلينا في معرض العلوم السنوي..."
+            short_description:
+              type: object
+              description: Brief event summary
+              properties:
+                en:
+                  type: string
+                  example: "Showcase of student science projects"
+                dv:
+                  type: string
+                  example: "ދަރިވަރުންގެ ސައިންސް ޕްރޮޖެކްޓް ސޯ"
+                ar:
+                  type: string
+                  example: "عرض مشاريع الطلاب العلمية"
+            start_date:
+              type: string
+              format: date-time
+              example: "2025-10-15T09:00:00Z"
+            end_date:
+              type: string
+              format: date-time
+              example: "2025-10-15T15:00:00Z"
+            location:
+              type: object
+              description: Event location
+              properties:
+                en:
+                  type: string
+                  example: "Main Hall"
+                dv:
+                  type: string
+                  example: "މައި ހޯލް"
+                ar:
+                  type: string
+                  example: "القاعة الرئيسية"
+            event_status_id:
+              type: integer
+              description: Event status (normalized relationship)
+              example: 1
+            featured:
+              type: boolean
+              default: false
+            is_featured:
+              type: boolean
+              default: false
+            tags:
+              type: array
+              items:
+                type: string
+              example: ["science", "fair", "education", "students"]
+            status:
+              type: string
+              enum: [draft, published, archived]
+              default: draft
+  responses:
+    '201':
+      description: Event created successfully
+      content:
+        application/json:
+          schema:
+            allOf:
+              - $ref: '../../components/responses/ApiResponse.yml'
+              - type: object
+                properties:
+                  data:
+                    $ref: '../../components/schemas/admin/EventAdmin.yml'
+    '422':
+      description: Validation failed
+      content:
+        application/json:
+          schema:
+            $ref: '../../components/responses/ErrorResponse.yml'
+    '403':
+      description: Insufficient permissions
+      content:
+        application/json:
+          schema:
+            $ref: '../../components/responses/ErrorResponse.yml'

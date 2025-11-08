@@ -1,0 +1,24 @@
+type: object
+description: Pagination navigation links
+required:
+  - first
+  - last
+  - prev
+  - next
+properties:
+  first:
+    type: string
+    description: Link to first page
+    example: "/api/v1/news?page=1"
+  last:
+    type: string
+    description: Link to last page
+    example: "/api/v1/news?page=10"
+  prev:
+    type: string
+    description: Link to previous page
+    example: null
+  next:
+    type: string
+    description: Link to next page
+    example: "/api/v1/news?page=2"

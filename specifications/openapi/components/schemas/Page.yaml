@@ -1,0 +1,13 @@
+allOf:
+  - $ref: './BaseContentModel.yaml'
+  - type: object
+    properties:
+      slug:
+        type: string
+      content_type:
+        type: string
+        enum: [default, announcement, general, history]
+      contents:
+        $ref: './TranslatedContentItem.yaml'
+      template:
+        type: string

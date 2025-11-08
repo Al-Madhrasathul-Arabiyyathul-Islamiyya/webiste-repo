@@ -1,0 +1,150 @@
+get:
+  operationId: listActivities
+  tags: [Activities]
+  summary: List activities
+  description: |
+    Retrieve a paginated list of activities with flexible multilingual support.
+
+    **Public Response**: Single localized content based on Accept-Language header or ?language parameter.
+    **Admin Response**: Full multilingual objects for content management.
+  security:
+    - {}  # Public endpoint
+    - sanctumAuth: []  # Admin access
+  parameters:
+    - $ref: '../../components/parameters/common/page.yml'
+    - $ref: '../../components/parameters/common/perPage.yml'
+    - $ref: '../../components/parameters/common/language.yml'
+    - $ref: '../../components/parameters/common/acceptLanguage.yml'
+    - $ref: '../../components/parameters/common/search.yml'
+    - $ref: '../../components/parameters/common/sortBy.yml'
+    - $ref: '../../components/parameters/common/sortDirection.yml'
+    - $ref: '../../components/parameters/common/status.yml'
+    - $ref: '../../components/parameters/common/featured.yml'
+    - $ref: '../../components/parameters/common/tags.yml'
+    - name: type
+      in: query
+      description: Filter by activity type
+      required: false
+      schema:
+        type: string
+        enum: [club, uniform_body]
+        example: "club"
+  responses:
+    '200':
+      description: Activities retrieved successfully
+      content:
+        application/json:
+          schema:
+            allOf:
+              - $ref: '../../components/responses/PaginatedResponse.yml'
+              - type: object
+                properties:
+                  data:
+                    type: array
+                    items:
+                      oneOf:
+                        - $ref: '../../components/schemas/public/ActivityPublic.yml'
+                        - $ref: '../../components/schemas/admin/ActivityAdmin.yml'
+    '400':
+      description: Bad request - invalid parameters
+      content:
+        application/json:
+          schema:
+            $ref: '../../components/responses/ErrorResponse.yml'
+
+post:
+  operationId: createActivity
+  tags: [Activities]
+  summary: Create activity
+  description: |
+    Create a new activity with multilingual support.
+    Requires admin authentication.
+  security:
+    - sanctumAuth: []
+  requestBody:
+    required: true
+    content:
+      application/json:
+        schema:
+          type: object
+          required: [titles, content]
+          properties:
+            titles:
+              type: object
+              description: Activity titles in available languages
+              properties:
+                en:
+                  type: string
+                  example: "Robotics Club"
+                dv:
+                  type: string
+                  example: "ރޯބޮޓިކްސް ކްލަބް"
+                ar:
+                  type: string
+                  example: "نادي الروبوتات"
+            content:
+              type: object
+              description: Activity description content
+              properties:
+                en:
+                  type: string
+                  example: "Science and technology focused club..."
+                dv:
+                  type: string
+                  example: "ސައިންސް އަދި ޓެކްނޮލޮޖީގެ ކްލަބް..."
+                ar:
+                  type: string
+                  example: "نادي يركز على العلوم والتكنولوجيا..."
+            short_description:
+              type: object
+              description: Brief activity summary
+              properties:
+                en:
+                  type: string
+                  example: "Exploring robotics and automation"
+                dv:
+                  type: string
+                  example: "ރޯބޮޓިކްސް އަދި އޮޓޮމޭޝަން"
+                ar:
+                  type: string
+                  example: "استكشاف الروبوتات والأتمتة"
+            activity_type_id:
+              type: integer
+              description: Activity type (normalized relationship)
+              example: 1
+            featured:
+              type: boolean
+              default: false
+            tags:
+              type: array
+              items:
+                type: string
+              example: ["stem", "technology", "robotics"]
+            status:
+              type: string
+              enum: [draft, published, archived]
+              default: draft
+  responses:
+    '201':
+      description: Activity created successfully
+      content:
+        application/json:
+          schema:
+            allOf:
+              - $ref: '../../components/responses/ApiResponse.yml'
+              - type: object
+                properties:
+                  data:
+                    $ref: '../../components/schemas/admin/ActivityAdmin.yml'
+    '422':
+      description: Validation failed
+      content:
+        application/json:
+          schema:
+            $ref: '../../components/responses/ErrorResponse.yml'
+    '403':
+      description: Insufficient permissions
+      content:
+        application/json:
+          schema:
+            $ref: '../../components/responses/ErrorResponse.yml'

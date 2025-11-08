@@ -1,0 +1,114 @@
+get:
+    summary: List downloads
+    operationId: listDownloads
+    tags:
+      - Content
+    description: List all downloads.
+    parameters:
+      - $ref: '../../components/parameters/languageParam.yaml'
+      - $ref: '../../components/parameters/pageParam.yaml'
+      - $ref: '../../components/parameters/perPageParam.yaml'
+      - name: category
+        in: query
+        schema:
+          type: string
+          enum: [hr, administration, academic]
+      - name: status
+        in: query
+        schema:
+          type: string
+          enum: [draft, published]
+    responses:
+      '200':
+        description: List of downloads
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                status:
+                  type: string
+                  enum: [success]
+                data:
+                  type: array
+                  items:
+                    $ref: '../../components/schemas/Download.yaml'
+                meta:
+                  $ref: '../../components/schemas/Pagination.yaml'
+      '400':
+        description: Bad request
+        content:
+          application/json:
+            schema:
+              $ref: '../../components/schemas/ValidationError.yaml'
+post:
+    summary: Create download
+    operationId: createDownload
+    tags:
+      - Content
+    description: Create a new download.
+    security:
+      - bearerAuth: []
+    requestBody:
+      required: true
+      content:
+        application/json:
+          schema:
+            type: object
+            properties:
+              titles:
+                $ref: '../../components/schemas/TranslatedContentItem.yaml'
+              descriptions:
+                $ref: '../../components/schemas/TranslatedContentItem.yaml'
+              file_id:
+                type: integer
+                description: Media ID for the downloadable file
+              thumbnail_id:
+                type: integer
+                description: Media ID for the thumbnail
+              category:
+                type: string
+                enum: [hr, administration, academic]
+              status:
+                type: string
+                enum: [draft, published]
+              keywords:
+                type: array
+                items:
+                  $ref: '../../components/schemas/TranslatedContentItem.yaml'
+              meta:
+                type: object
+                properties:
+                  meta_description:
+                    $ref: '../../components/schemas/TranslatedContentItem.yaml'
+            required:
+              - titles
+              - descriptions
+              - file_id
+              - category
+              - status
+    responses:
+      '201':
+        description: Download created
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                status:
+                  type: string
+                  enum: [success]
+                data:
+                  $ref: '../../components/schemas/Download.yaml'
+      '400':
+        description: Validation error
+        content:
+          application/json:
+            schema:
+              $ref: '../../components/schemas/ValidationError.yaml'
+      '403':
+        description: Forbidden - Insufficient permissions
+        content:
+          application/json:
+            schema:
+              $ref: '../../components/schemas/Error.yaml'

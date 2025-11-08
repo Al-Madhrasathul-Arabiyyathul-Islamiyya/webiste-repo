@@ -1,0 +1,9 @@
+name: search
+in: query
+description: Search query string
+required: false
+schema:
+  type: string
+  minLength: 2
+  maxLength: 255
+  example: robotics

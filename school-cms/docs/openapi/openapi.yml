@@ -1,0 +1,86 @@
+openapi: 3.1.1
+info:
+  title: School CMS API
+  description: |
+    Islamic Arabic School Content Management System API with enhanced multilingual support, 
+    universal tagging, and advanced search capabilities.
+    
+    ## Features
+    - **Flexible Multilingual**: Support any language combination (en/dv/ar)
+    - **Universal Search**: Cross-content-type search with filtering  
+    - **Enhanced Media**: Responsive images with query parameters
+    - **Analytics Tracking**: View/share/download engagement metrics
+    - **SEO Optimized**: Automated meta generation and keyword management
+    
+    ## Authentication
+    Uses Laravel Sanctum stateful cookies for Nuxt SSR compatibility.
+    
+    ## Response Types
+    - **Public API**: Single localized content based on Accept-Language
+    - **Admin API**: Full multilingual objects for content management
+    
+  version: 2.0.0
+  contact:
+    name: School CMS Development Team
+    url: https://school.mv
+    email: tech@school.mv
+  license:
+    name: MIT
+    url: https://opensource.org/licenses/MIT
+
+servers:
+  - url: https://api.school.mv/api/v1
+    description: Production API
+  - url: http://school-cms.test/api/v1
+    description: Development API
+
+security:
+  - sanctumAuth: []
+  - {}  # Allow unauthenticated access for public endpoints
+
+paths:
+  $ref: './paths/index.yml'
+
+components:
+  securitySchemes:
+    sanctumAuth:
+      type: apiKey
+      in: cookie
+      name: laravel_session
+      description: Laravel Sanctum stateful authentication using cookies
+
+  parameters:
+    $ref: './components/parameters/index.yml'
+    
+  schemas:
+    $ref: './components/schemas/index.yml'
+
+tags:
+  - name: Authentication
+    description: User authentication and session management
+  - name: News
+    description: News articles and announcements
+  - name: Events
+    description: School events and activities calendar
+  - name: Activities
+    description: Clubs, uniform bodies, and extracurricular activities
+  - name: Activity Posts
+    description: Content posted by activities (clubs/uniform bodies)
+  - name: Pages
+    description: Static institutional pages
+  - name: Announcements
+    description: School announcements and notices
+  - name: Galleries
+    description: Photo galleries and media collections
+  - name: Downloads
+    description: Downloadable files and documents
+  - name: Search
+    description: Global search across all content types
+  - name: Analytics
+    description: Content engagement tracking
+  - name: Media
+    description: Media file management and optimization
+  - name: Featured
+    description: Featured content across all types
+  - name: Tags
+    description: Content tagging and categorization

@@ -1,0 +1,134 @@
+get:
+    summary: Get user details
+    operationId: getUser
+    tags:
+      - Users
+    description: Get a specific user.
+    security:
+      - bearerAuth: []
+    parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: integer
+    responses:
+      '200':
+        description: User details
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                status:
+                  type: string
+                  enum: [success]
+                data:
+                  $ref: '../../components/schemas/UserDetailed.yaml'
+      '404':
+        description: User not found
+        content:
+          application/json:
+            schema:
+              $ref: '../../components/schemas/Error.yaml'
+put:
+    summary: Update user
+    operationId: updateUser
+    tags:
+      - Users
+    description: Update a user.
+    security:
+      - bearerAuth: []
+    parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: integer
+    requestBody:
+      required: true
+      content:
+        application/json:
+          schema:
+            type: object
+            properties:
+              name_dv:
+                type: string
+              name_ar:
+                type: string
+              name_en:
+                type: string
+              designation_dv:
+                type: string
+              designation_ar:
+                type: string
+              designation_en:
+                type: string
+              status:
+                type: string
+                enum: [active, inactive]
+              roles:
+                type: array
+                items:
+                  type: integer
+                  description: Role IDs
+    responses:
+      '200':
+        description: User updated
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                status:
+                  type: string
+                  enum: [success]
+                data:
+                  $ref: '../../components/schemas/UserDetailed.yaml'
+      '400':
+        description: Validation error
+        content:
+          application/json:
+            schema:
+              $ref: '../../components/schemas/ValidationError.yaml'
+      '403':
+        description: Forbidden - Insufficient permissions
+        content:
+          application/json:
+            schema:
+              $ref: '../../components/schemas/Error.yaml'
+      '404':
+        description: User not found
+        content:
+          application/json:
+            schema:
+              $ref: '../../components/schemas/Error.yaml'
+delete:
+    summary: Delete user
+    operationId: deleteUser
+    tags:
+      - Users
+    description: Delete a user.
+    security:
+      - bearerAuth: []
+    parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: integer
+    responses:
+      '204':
+        description: User deleted
+      '403':
+        description: Forbidden - Insufficient permissions
+        content:
+          application/json:
+            schema:
+              $ref: '../../components/schemas/Error.yaml'
+      '404':
+        description: User not found
+        content:
+          application/json:
+            schema:
+              $ref: '../../components/schemas/Error.yaml'

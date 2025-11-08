@@ -1,0 +1,169 @@
+get:
+  operationId: listPages
+  tags: [Pages]
+  summary: List pages
+  description: |
+    Retrieve a paginated list of pages with flexible multilingual support.
+
+    **Public Response**: Single localized content based on Accept-Language header or ?language parameter.
+    **Admin Response**: Full multilingual objects for content management.
+  security:
+    - {}  # Public endpoint
+    - sanctumAuth: []  # Admin access
+  parameters:
+    - $ref: '../../components/parameters/common/page.yml'
+    - $ref: '../../components/parameters/common/perPage.yml'
+    - $ref: '../../components/parameters/common/language.yml'
+    - $ref: '../../components/parameters/common/acceptLanguage.yml'
+    - $ref: '../../components/parameters/common/search.yml'
+    - $ref: '../../components/parameters/common/sortBy.yml'
+    - $ref: '../../components/parameters/common/sortDirection.yml'
+    - $ref: '../../components/parameters/common/status.yml'
+    - $ref: '../../components/parameters/common/featured.yml'
+    - $ref: '../../components/parameters/common/tags.yml'
+    - name: content_type
+      in: query
+      description: Filter by page content type
+      required: false
+      schema:
+        type: string
+        enum: [institutional, general, history, governance]
+        example: "institutional"
+    - name: parent_id
+      in: query
+      description: Filter by parent page ID (for hierarchical pages)
+      required: false
+      schema:
+        type: integer
+        example: 1
+  responses:
+    '200':
+      description: Pages retrieved successfully
+      content:
+        application/json:
+          schema:
+            allOf:
+              - $ref: '../../components/responses/PaginatedResponse.yml'
+              - type: object
+                properties:
+                  data:
+                    type: array
+                    items:
+                      oneOf:
+                        - $ref: '../../components/schemas/public/PagePublic.yml'
+                        - $ref: '../../components/schemas/admin/PageAdmin.yml'
+    '400':
+      description: Bad request - invalid parameters
+      content:
+        application/json:
+          schema:
+            $ref: '../../components/responses/ErrorResponse.yml'
+
+post:
+  operationId: createPage
+  tags: [Pages]
+  summary: Create page
+  description: |
+    Create a new page with multilingual support.
+    Requires admin authentication.
+  security:
+    - sanctumAuth: []
+  requestBody:
+    required: true
+    content:
+      application/json:
+        schema:
+          type: object
+          required: [titles, content]
+          properties:
+            titles:
+              type: object
+              description: Page titles in available languages
+              properties:
+                en:
+                  type: string
+                  example: "About Our School"
+                dv:
+                  type: string
+                  example: "އަހަރެމެންގެ މަދަރުސާ އާބެހޭ"
+                ar:
+                  type: string
+                  example: "حول مدرستنا"
+            content:
+              type: object
+              description: Page content
+              properties:
+                en:
+                  type: string
+                  example: "Our school has been serving the community since..."
+                dv:
+                  type: string
+                  example: "އަހަރެމެންގެ މަދަރުސާ އާދަޔާ ރައްކާތެރި..."
+                ar:
+                  type: string
+                  example: "تخدم مدرستنا المجتمع منذ..."
+            short_description:
+              type: object
+              description: Brief page summary
+              properties:
+                en:
+                  type: string
+                  example: "Learn about our school's history and mission"
+                dv:
+                  type: string
+                  example: "މަދަރުސާގެ ތާރީހާއި މަޤްސަދު"
+                ar:
+                  type: string
+                  example: "تعرف على تاريخ مدرستنا ورسالتها"
+            page_content_type_id:
+              type: integer
+              description: Page content type (normalized relationship)
+              example: 1
+            parent_id:
+              type: integer
+              description: Parent page ID for hierarchical structure
+              example: null
+            featured:
+              type: boolean
+              default: false
+            in_menu:
+              type: boolean
+              description: Whether page should appear in navigation menu
+              default: true
+            menu_order:
+              type: integer
+              description: Order in navigation menu
+              example: 10
+            tags:
+              type: array
+              items:
+                type: string
+              example: ["about", "history", "mission"]
+            status:
+              type: string
+              enum: [draft, published, archived]
+              default: draft
+  responses:
+    '201':
+      description: Page created successfully
+      content:
+        application/json:
+          schema:
+            allOf:
+              - $ref: '../../components/responses/ApiResponse.yml'
+              - type: object
+                properties:
+                  data:
+                    $ref: '../../components/schemas/admin/PageAdmin.yml'
+    '422':
+      description: Validation failed
+      content:
+        application/json:
+          schema:
+            $ref: '../../components/responses/ErrorResponse.yml'
+    '403':
+      description: Insufficient permissions
+      content:
+        application/json:
+          schema:
+            $ref: '../../components/responses/ErrorResponse.yml'

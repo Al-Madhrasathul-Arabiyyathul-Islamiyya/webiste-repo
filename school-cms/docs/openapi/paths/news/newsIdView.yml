@@ -1,0 +1,26 @@
+post:
+  tags: [News, Analytics]
+  summary: Track news article view
+  description: |
+    Increment view count for a news article. Rate limited to prevent spam.
+    Limited to 1 view per IP per article per 5 minutes.
+  security:
+    - {}  # Public endpoint
+  parameters:
+    - $ref: '../../components/parameters/common/id.yml'
+  responses:
+    '200':
+      description: View tracked successfully
+      content:
+        application/json:
+          schema:
+            type: object
+            properties:
+              status:
+                type: string
+                example: success
+              message:
+                type: string
+                example: "View tracked successfully"
+    '429':
+      description: Rate limited (too many views from same IP)

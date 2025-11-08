@@ -1,0 +1,10 @@
+name: per_page
+in: query
+description: Number of items per page (maximum 50)
+required: false
+schema:
+  type: integer
+  minimum: 1
+  maximum: 50
+  default: 15
+  example: 15

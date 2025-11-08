@@ -1,0 +1,36 @@
+post:
+  tags: [News, Analytics]
+  summary: Track news article share
+  description: |
+    Increment share count for a news article. Rate limited to prevent spam.
+    Limited to 5 shares per IP per article per hour.
+  security:
+    - {}  # Public endpoint
+  parameters:
+    - $ref: '../../components/parameters/common/id.yml'
+  requestBody:
+    required: false
+    content:
+      application/json:
+        schema:
+          type: object
+          properties:
+            platform:
+              type: string
+              enum: [facebook, twitter, telegram, whatsapp, email, copy_link]
+              description: Platform where content was shared
+              example: "facebook"
+  responses:
+    '200':
+      description: Share tracked successfully
+      content:
+        application/json:
+          schema:
+            type: object
+            properties:
+              status:
+                type: string
+                example: success
+              message:
+                type: string
+                example: "Share tracked successfully"

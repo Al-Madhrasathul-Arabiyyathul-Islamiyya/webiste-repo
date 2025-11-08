@@ -1,0 +1,7 @@
+name: tags
+in: query
+description: Comma-separated list of tags to filter by
+required: false
+schema:
+  type: string
+  example: "science,education,robotics"

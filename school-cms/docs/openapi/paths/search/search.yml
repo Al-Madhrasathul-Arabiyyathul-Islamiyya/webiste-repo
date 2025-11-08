@@ -1,0 +1,180 @@
+get:
+  tags: [Search]
+  summary: Global content search
+  description: |
+    Search across all content types with flexible filtering and language support.
+    
+    **Features**:
+    - Cross-content-type search (news, events, activities, etc.)
+    - Type filtering to search specific content types only
+    - Intelligent language detection and localized results
+    - Tag-based search enhancement
+    - Rate limited to prevent abuse
+    
+    **Search Algorithm**:
+    1. Full-text search in titles and content
+    2. Tag matching for enhanced relevance
+    3. Language-specific search with fallback
+    4. Relevance scoring based on content type priority
+  security:
+    - {}  # Public endpoint
+    - sanctumAuth: []  # Enhanced results for authenticated users
+  parameters:
+    - name: q
+      in: query
+      description: Search query string
+      required: true
+      schema:
+        type: string
+        minLength: 2
+        maxLength: 255
+        example: "robotics"
+    - name: type
+      in: query
+      description: Content types to search (comma-separated)
+      required: false
+      schema:
+        type: string
+        default: "news,events,activities,pages"
+        example: "news,events"
+    - name: limit
+      in: query
+      description: Maximum results per content type
+      required: false
+      schema:
+        type: integer
+        minimum: 1
+        maximum: 50
+        default: 5
+        example: 10
+    - $ref: '../../components/parameters/common/language.yml'
+    - $ref: '../../components/parameters/common/acceptLanguage.yml'
+    - name: tags
+      in: query
+      description: Filter by specific tags (comma-separated)
+      required: false
+      schema:
+        type: string
+        example: "science,education"
+    - name: date_range
+      in: query
+      description: Filter by date range (last_week, last_month, last_year)
+      required: false
+      schema:
+        type: string
+        enum: [last_week, last_month, last_year]
+        example: "last_month"
+    - name: featured_only
+      in: query
+      description: Search only featured content
+      required: false
+      schema:
+        type: boolean
+        default: false
+        example: true
+  responses:
+    '200':
+      description: Search results retrieved successfully
+      content:
+        application/json:
+          schema:
+            type: object
+            properties:
+              status:
+                type: string
+                example: "success"
+              data:
+                type: object
+                properties:
+                  query:
+                    type: string
+                    description: Original search query
+                    example: "robotics"
+                  results:
+                    type: object
+                    description: Search results grouped by content type
+                    properties:
+                      news:
+                        type: array
+                        items:
+                          $ref: '../../components/schemas/public/SearchResult.yml'
+                      events:
+                        type: array
+                        items:
+                          $ref: '../../components/schemas/public/SearchResult.yml'
+                      activities:
+                        type: array
+                        items:
+                          $ref: '../../components/schemas/public/SearchResult.yml'
+                      pages:
+                        type: array
+                        items:
+                          $ref: '../../components/schemas/public/SearchResult.yml'
+                      activity_posts:
+                        type: array
+                        items:
+                          $ref: '../../components/schemas/public/SearchResult.yml'
+                      downloads:
+                        type: array
+                        items:
+                          $ref: '../../components/schemas/public/SearchResult.yml'
+                      galleries:
+                        type: array
+                        items:
+                          $ref: '../../components/schemas/public/SearchResult.yml'
+                  suggestions:
+                    type: array
+                    items:
+                      type: string
+                    description: Search suggestions based on popular tags
+                    example: ["robotics competition", "stem education", "science club"]
+              meta:
+                type: object
+                properties:
+                  total_results:
+                    type: integer
+                    description: Total number of results across all types
+                    example: 25
+                  search_time:
+                    type: string
+                    description: Search execution time
+                    example: "0.045s"
+                  searched_types:
+                    type: array
+                    items:
+                      type: string
+                    description: Content types that were searched
+                    example: ["news", "events", "activities"]
+                  language_detected:
+                    type: string
+                    description: Language used for search
+                    example: "dv"
+                  timestamp:
+                    type: string
+                    format: date-time
+                    example: "2025-09-13T10:30:00.000000Z"
+                  version:
+                    type: string
+                    example: "v1"
+    '400':
+      description: Bad request (invalid search parameters)
+      content:
+        application/json:
+          schema:
+            $ref: '../../components/responses/ErrorResponse.yml'
+            example:
+              status: "error"
+              message: "Search query too short"
+              error_code: "SEARCH_QUERY_TOO_SHORT"
+              errors:
+                q: ["The search query must be at least 2 characters."]
+    '429':
+      description: Rate limit exceeded
+      content:
+        application/json:
+          schema:
+            $ref: '../../components/responses/ErrorResponse.yml'
+            example:
+              status: "error"
+              message: "Too many search requests"
+              error_code: "RATE_LIMIT_EXCEEDED"

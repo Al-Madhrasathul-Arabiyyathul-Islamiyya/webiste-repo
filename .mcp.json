@@ -1,0 +1,21 @@
+{
+    "mcpServers": {
+        "laravel-boost": {
+            "command": "php",
+            "args": [
+                "school-cms/artisan",
+                "boost:mcp"
+            ],
+            "cwd": "D:\\Stuff\\Arabiyya\\website\\school-cms"
+        },
+        "herd": {
+            "command": "php",
+            "args": [
+                "C:/Users/Misbah/.config/herd/bin/herd-mcp.phar"
+            ],
+            "env": {
+                "SITE_PATH": "D:\\Stuff\\Arabiyya\\website\\school-cms"
+            }
+        }
+    }
+}
