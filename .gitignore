@@ -1,0 +1,11 @@
+.claude/
+.gemini/
+
+vendor/
+node_modules/
+logs/ 
+
+.env
+issues-report/
+
+cookies.txt
